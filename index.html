@@ -1,0 +1,2435 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Zainab &amp; Hamza — زینب اور حمزہ | 9:16 Luxury Wedding Invitation</title>
+
+  <!-- Google Fonts: Cormorant Garamond, Cinzel, Playfair Display, Great Vibes, Amiri & Noto Nastaliq Urdu -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- JSZip for Complete ZIP Package Export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+  <style>
+    :root {
+      --gold-primary: #f6e2b3;
+      --gold-accent: #e5c17b;
+      --ivory-light: #fffdf9;
+      --text-main: #24140d;
+      --text-accent: #6b3e19;
+      --text-shadow-main: 0 1px 10px rgba(255, 255, 255, 0.88), 0 0 22px rgba(255, 250, 240, 0.78);
+      --text-shadow-accent: 0 1px 12px rgba(255, 255, 255, 0.92), 0 0 24px rgba(255, 248, 230, 0.82);
+      --control-border: rgba(36, 20, 13, 0.55);
+      --en-font: 'Cormorant Garamond', Georgia, serif;
+      --ur-font: 'Noto Nastaliq Urdu', serif;
+      --font-scale: 1;
+      --cal-x: 0px;
+      --cal-y: 0px;
+      --cal-scale: 1;
+      --stage-w: min(100vw, 56.25vh);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: #0c0a09;
+      color: var(--text-main);
+      font-family: var(--en-font);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: color 0.35s ease;
+    }
+
+    #ambient-side-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(212, 175, 55, 0.12), transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(107, 62, 25, 0.18), transparent 50%),
+        #0c0a09;
+    }
+
+    /* Strictly 9:16 Vertical Invitation Stage */
+    #stage-9x16-shell {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    #invitation-stage {
+      position: relative;
+      width: 100%;
+      max-width: var(--stage-w);
+      min-height: 100vh;
+      overflow-x: clip;
+      box-shadow: 0 0 90px rgba(0, 0, 0, 0.85);
+    }
+
+    #wedding-video-wrapper {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: var(--stage-w);
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #wedding-video,
+    #wedding-photo-bg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
+    }
+
+    body.effect-zoom-active #wedding-video-wrapper img,
+    body.effect-zoom-active #wedding-video-wrapper video {
+      animation: gentleKenBurns 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes gentleKenBurns {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.08); }
+    }
+
+    @keyframes calendarRollReveal {
+      0% {
+        opacity: 0;
+        transform: perspective(900px) rotateX(-78deg) translateY(28px) scaleY(0.35);
+        transform-origin: top center;
+      }
+      65% {
+        opacity: 1;
+        transform: perspective(900px) rotateX(10deg) translateY(-2px) scaleY(1.03);
+        transform-origin: top center;
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(900px) rotateX(0deg) translateY(0) scaleY(1);
+        transform-origin: top center;
+      }
+    }
+
+    @keyframes calendarRollReverse {
+      0% {
+        opacity: 1;
+        transform: perspective(900px) rotateX(0deg) translateY(0) scaleY(1);
+        transform-origin: top center;
+      }
+      100% {
+        opacity: 0;
+        transform: perspective(900px) rotateX(-78deg) translateY(-22px) scaleY(0.35);
+        transform-origin: top center;
+      }
+    }
+
+    .calendar-roll-anim {
+      animation: calendarRollReveal 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+    }
+
+    .calendar-reverse-anim {
+      animation: calendarRollReverse 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+    }
+
+    #particle-canvas {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: var(--stage-w);
+      height: 100vh;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    body.hide-particles #particle-canvas {
+      display: none !important;
+    }
+
+    .font-cinzel {
+      font-family: var(--en-font);
+    }
+
+    .font-serif-luxury {
+      font-family: var(--en-font);
+    }
+
+    .font-urdu {
+      font-family: var(--ur-font);
+      direction: rtl;
+      unicode-bidi: isolate;
+      line-height: 2.25;
+      letter-spacing: 0;
+    }
+
+    .text-float-shadow {
+      background: transparent !important;
+      color: var(--text-main);
+      text-shadow: var(--text-shadow-main);
+      transition: color 0.35s ease, text-shadow 0.35s ease;
+    }
+
+    .text-gold-shimmer {
+      color: var(--text-accent);
+      text-shadow: var(--text-shadow-accent);
+      transition: color 0.35s ease, text-shadow 0.35s ease;
+    }
+
+    .ornament-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--text-accent), transparent);
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .nav-link-transparent {
+      background: transparent !important;
+      color: var(--text-main);
+      border-bottom: 1px solid transparent;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      text-shadow: var(--text-shadow-main);
+    }
+
+    .nav-link-transparent:hover,
+    .nav-link-transparent.active {
+      color: var(--text-accent);
+      border-bottom-color: var(--text-accent);
+      transform: translateY(-1px);
+    }
+
+    .ghost-control {
+      background: rgba(255, 250, 240, 0.18);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--control-border);
+      color: var(--text-main);
+      text-shadow: var(--text-shadow-main);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+      transition: all 0.35s ease;
+    }
+
+    .ghost-control:hover {
+      border-color: var(--text-accent);
+      color: var(--text-accent);
+      transform: translateY(-1px);
+    }
+
+    .color-swatch {
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .color-swatch:hover,
+    .color-swatch.active {
+      transform: scale(1.22);
+      box-shadow: 0 0 0 2px var(--text-accent), 0 2px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Scratch Calendar Reel (Arch / Square / Heart) */
+    #calendar-reel-widget {
+      position: relative;
+      transform: translate(var(--cal-x), var(--cal-y)) scale(var(--cal-scale));
+      transform-origin: center center;
+      transition: box-shadow 0.3s ease;
+      touch-action: none;
+      user-select: none;
+    }
+
+    body.hide-calendar-widget #calendar-reel-widget {
+      display: none !important;
+    }
+
+    .calendar-reel-frame {
+      background: rgba(255, 252, 245, 0.24);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid var(--control-border);
+      box-shadow: 0 14px 38px rgba(0, 0, 0, 0.28);
+      overflow: hidden;
+      transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #calendar-reel-widget.cal-design-square .calendar-reel-frame {
+      border-radius: 14px;
+      border-width: 2px;
+    }
+
+    #calendar-reel-widget.cal-design-arch .calendar-reel-frame {
+      border-radius: 150px 150px 18px 18px;
+      padding-top: 16px;
+      border-width: 2px;
+    }
+
+    #calendar-reel-widget.cal-design-heart {
+      width: 310px !important;
+      max-width: 310px !important;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #calendar-reel-widget.cal-design-heart .calendar-reel-frame {
+      width: 100%;
+      height: 100%;
+      border-radius: 0;
+      border: none;
+      -webkit-clip-path: url(#cal-heart-clip);
+      clip-path: url(#cal-heart-clip);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 28px 26px 24px !important;
+    }
+
+    #calendar-reel-widget.cal-design-heart .calendar-ring-binder {
+      display: none;
+    }
+
+    #calendar-reel-widget.cal-design-heart .cal-day-cell {
+      width: 24px;
+      height: 24px;
+      font-size: 0.68rem;
+    }
+
+    .calendar-ring-binder {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      padding-top: 6px;
+    }
+
+    .calendar-ring {
+      width: 9px;
+      height: 16px;
+      border-radius: 999px;
+      border: 2px solid var(--text-accent);
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .cal-day-cell {
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      position: relative;
+    }
+
+    .cal-day-cell.highlight-date {
+      border: 1.5px solid var(--text-accent);
+      font-weight: 700;
+      color: var(--text-accent);
+      box-shadow: 0 0 12px rgba(229, 193, 123, 0.45);
+    }
+
+    .cal-day-cell.highlight-date::after {
+      content: "♥";
+      position: absolute;
+      top: -6px;
+      right: -3px;
+      font-size: 8px;
+      color: var(--text-accent);
+    }
+
+    #scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      z-index: 15;
+      border-radius: 16px;
+      transition: opacity 0.65s ease;
+    }
+
+    #scratch-canvas.revealed {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .curtain-reveal-item {
+      opacity: 0;
+      filter: blur(8px);
+      transform: translateY(22px) scale(0.98);
+    }
+
+    body.lang-en .lang-ur {
+      display: none !important;
+    }
+
+    body.lang-ur .lang-en {
+      display: none !important;
+    }
+
+    body.hide-ornaments .ornament-line {
+      display: none !important;
+    }
+
+    body.hide-menu #event-menu {
+      display: none !important;
+    }
+
+    body.hide-action-buttons .action-links-row {
+      display: none !important;
+    }
+
+    .lang-pill.active {
+      border-color: var(--text-accent);
+      color: var(--text-accent);
+      box-shadow: 0 0 14px rgba(250, 236, 200, 0.35);
+    }
+
+    #studio-drawer {
+      background: rgba(22, 15, 11, 0.96);
+    }
+
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(107, 62, 25, 0.45);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="lang-en relative selection:bg-amber-200/30 selection:text-amber-900">
+
+  <div id="ambient-side-backdrop" aria-hidden="true"></div>
+
+  <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
+    <defs>
+      <clipPath id="cal-heart-clip" clipPathUnits="objectBoundingBox">
+        <path d="M 0.5,0.92 C 0.14,0.66 0.01,0.38 0.17,0.19 C 0.30,0.05 0.45,0.13 0.50,0.26 C 0.55,0.13 0.70,0.05 0.83,0.19 C 0.99,0.38 0.86,0.66 0.50,0.92 Z" />
+      </clipPath>
+    </defs>
+  </svg>
+
+  <!-- 9:16 VERTICAL INVITATION STAGE -->
+  <div id="stage-9x16-shell">
+    <div id="invitation-stage">
+
+      <!-- 1. FULL-SCREEN 9:16 WEDDING VIDEO OR PHOTO BACKGROUND -->
+      <div id="wedding-video-wrapper" class="media-mode-video" aria-hidden="true">
+        <video
+          id="wedding-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+        >
+          <source src="wedding-video.mp4" type="video/mp4" />
+        </video>
+        <img
+          id="wedding-photo-bg"
+          src=""
+          alt="Wedding Background"
+          class="hidden"
+        />
+      </div>
+
+      <!-- Dedicated Custom Sound Track -->
+      <audio id="custom-sound-track" loop preload="auto"></audio>
+
+      <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+      <!-- 2. TOP UTILITY & EVENT MENU BAR (9:16 Stage) -->
+      <header
+        id="main-header"
+        class="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[var(--stage-w)] z-40 px-2.5 pt-2.5 pb-1.5 flex flex-col items-center gap-1.5 pointer-events-none"
+      >
+        <div class="flex flex-wrap items-center justify-center gap-1 pointer-events-auto">
+          <label
+            for="video-file-input"
+            class="ghost-control cursor-pointer rounded-full px-2.5 py-0.5 text-[10px] tracking-wider uppercase font-cinzel flex items-center gap-1"
+          >
+            <span>✦ Video</span>
+            <input id="video-file-input" type="file" accept="video/mp4,video/webm,video/quicktime" class="hidden" />
+          </label>
+
+          <button
+            id="video-playpause-btn"
+            type="button"
+            class="ghost-control rounded-full px-2.5 py-0.5 text-[10px] tracking-wider uppercase font-cinzel cursor-pointer"
+            title="Pause or Play Video at Any Frame"
+          >
+            ⏸ Pause
+          </button>
+
+          <label
+            for="photo-file-input"
+            class="ghost-control cursor-pointer rounded-full px-2.5 py-0.5 text-[10px] tracking-wider uppercase font-cinzel flex items-center gap-1"
+          >
+            <span>✦ Photo</span>
+            <input id="photo-file-input" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" />
+          </label>
+
+          <label
+            for="audio-file-input"
+            class="ghost-control cursor-pointer rounded-full px-2.5 py-0.5 text-[10px] tracking-wider uppercase font-cinzel flex items-center gap-1"
+            title="Add Custom Music / Sound Track"
+          >
+            <span>♪ +Sound</span>
+            <input id="audio-file-input" type="file" accept="audio/*" class="hidden" />
+          </label>
+
+          <button
+            id="audio-toggle-btn"
+            type="button"
+            class="ghost-control rounded-full px-2.5 py-0.5 text-[10px] tracking-wider uppercase font-cinzel cursor-pointer"
+          >
+            Sound: Off
+          </button>
+
+          <button
+            id="open-studio-btn"
+            type="button"
+            class="ghost-control rounded-full px-2.5 py-0.5 text-[10px] tracking-wider uppercase font-cinzel cursor-pointer"
+          >
+            ✦ Studio
+          </button>
+
+          <button
+            id="download-zip-btn"
+            type="button"
+            class="ghost-control rounded-full px-2.5 py-0.5 text-[10px] tracking-wider uppercase font-cinzel cursor-pointer"
+          >
+            ↓ ZIP
+          </button>
+
+          <div class="flex items-center gap-1" role="group" aria-label="Language Switcher">
+            <button
+              id="btn-lang-en"
+              type="button"
+              class="lang-pill active ghost-control rounded-full px-2 py-0.5 text-[10px] font-cinzel tracking-wider uppercase cursor-pointer"
+            >
+              EN
+            </button>
+            <button
+              id="btn-lang-ur"
+              type="button"
+              class="lang-pill ghost-control rounded-full px-2.5 py-0 text-xs font-urdu cursor-pointer"
+            >
+              اردو
+            </button>
+          </div>
+        </div>
+
+        <div
+          id="color-palette-bar"
+          class="pointer-events-auto flex items-center gap-1.5 px-2 py-0.5 rounded-full border border-current/30"
+          role="group"
+          aria-label="Text Color Theme"
+        >
+          <button type="button" class="color-swatch active" data-theme="espresso" style="background-color: #2b1810;" title="Royal Espresso"></button>
+          <button type="button" class="color-swatch" data-theme="emerald" style="background-color: #0d3b2e;" title="Royal Emerald"></button>
+          <button type="button" class="color-swatch" data-theme="maroon" style="background-color: #5c1424;" title="Regal Maroon"></button>
+          <button type="button" class="color-swatch" data-theme="navy" style="background-color: #102542;" title="Midnight Navy"></button>
+          <button type="button" class="color-swatch" data-theme="golden" style="background-color: #d4af37;" title="Golden"></button>
+          <button type="button" class="color-swatch" data-theme="silver" style="background-color: #d8dee9;" title="Silver"></button>
+          <button type="button" class="color-swatch" data-theme="ivory" style="background-color: #ffffff;" title="Pure Ivory"></button>
+          <input
+            id="custom-color-picker"
+            type="color"
+            value="#2b1810"
+            class="w-4 h-4 rounded-full cursor-pointer border-0 bg-transparent p-0"
+            title="Pick Any Custom Text Color"
+            aria-label="Custom Text Color"
+          />
+        </div>
+
+        <!-- Dynamic Event Menu (Populated from Events Array) -->
+        <nav
+          id="event-menu"
+          aria-label="Wedding Events Navigation"
+          class="curtain-reveal-item pointer-events-auto flex flex-wrap items-center justify-center gap-x-2.5 gap-y-0.5 text-xs px-1"
+        ></nav>
+      </header>
+
+      <div
+        id="status-toast"
+        role="status"
+        aria-live="polite"
+        class="fixed top-28 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-500 px-3.5 py-1 rounded-full border border-current/50 text-[10px] font-cinzel tracking-wider text-gold-shimmer text-float-shadow whitespace-nowrap"
+      ></div>
+
+      <!-- ==================================================================
+           TEMPLATE STUDIO BUILDER DRAWER
+           ================================================================== -->
+      <aside
+        id="studio-drawer"
+        class="fixed top-0 right-0 h-full w-full max-w-md z-50 hidden flex-col justify-between p-5 sm:p-6 overflow-y-auto border-l border-white/20 text-white"
+        aria-label="Wedding Template Studio"
+      >
+        <div class="space-y-5">
+          <div class="flex items-center justify-between border-b border-white/20 pb-3">
+            <div>
+              <h3 class="font-cinzel text-base sm:text-lg tracking-[0.2em] uppercase text-[#f6e2b3]">
+                Template Studio Builder
+              </h3>
+              <p class="font-serif-luxury text-sm text-white/80">
+                Custom Events (1–5+), Hosts, Calendar &amp; 9:16 Export
+              </p>
+            </div>
+            <button
+              id="close-studio-btn"
+              type="button"
+              class="rounded-full border border-white/30 px-3 py-1 text-xs font-cinzel uppercase text-white hover:border-[#f6e2b3] cursor-pointer"
+            >
+              ✕ Close
+            </button>
+          </div>
+
+          <!-- Template Builder Save / Load / Export Bar -->
+          <div class="space-y-2.5 border-b border-white/15 pb-4">
+            <p class="text-xs font-cinzel uppercase tracking-wider text-[#f6e2b3]">
+              Template Preset &amp; Export (ٹیمپلیٹ محفوظ اور ایکسپورٹ)
+            </p>
+            <div class="flex gap-2">
+              <input
+                id="template-name-input"
+                type="text"
+                value="Royal Arch 9:16 Template"
+                placeholder="Template name..."
+                class="flex-1 rounded-lg border border-white/25 bg-black/30 px-2.5 py-1 text-xs text-white"
+              />
+              <button
+                id="save-template-btn"
+                type="button"
+                class="rounded-full border border-[#f6e2b3]/60 px-3 py-1 text-[11px] font-cinzel uppercase text-[#f6e2b3] hover:bg-[#f6e2b3]/15 cursor-pointer"
+              >
+                💾 Save
+              </button>
+            </div>
+
+            <div class="flex gap-2">
+              <select
+                id="saved-templates-select"
+                class="flex-1 rounded-lg border border-white/25 bg-[#1f1611] px-2.5 py-1 text-xs text-white"
+              >
+                <option value="">— Load Saved Template —</option>
+              </select>
+              <button
+                id="load-template-btn"
+                type="button"
+                class="rounded-full border border-white/30 px-3 py-1 text-[11px] font-cinzel uppercase hover:border-[#f6e2b3] cursor-pointer"
+              >
+                Load
+              </button>
+            </div>
+
+            <button
+              id="export-template-html-btn"
+              type="button"
+              class="w-full rounded-full bg-[#f6e2b3] px-3.5 py-1.5 text-xs font-cinzel font-semibold uppercase text-[#1b110b] cursor-pointer"
+            >
+              ⬇ Export Reusable 9:16 Template (.html)
+            </button>
+          </div>
+
+          <!-- Dynamic Events Manager (Add / Remove / Edit Any Number of Events) -->
+          <div class="space-y-2.5 border-b border-white/15 pb-4">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-cinzel uppercase tracking-wider text-[#f6e2b3]">
+                Events List (تقریبات — جتنی چاہیں رکھیں یا ایڈ کریں)
+              </p>
+              <button
+                id="add-event-btn"
+                type="button"
+                class="rounded-full border border-[#f6e2b3]/70 px-2.5 py-0.5 text-[10px] font-cinzel uppercase text-[#f6e2b3] hover:bg-[#f6e2b3]/15 cursor-pointer"
+              >
+                + Add Event
+              </button>
+            </div>
+            <div id="studio-events-editor" class="space-y-2.5 max-h-60 overflow-y-auto pr-1"></div>
+          </div>
+
+          <!-- Video Freeze / Seek & Custom Sound Track -->
+          <div class="space-y-2.5 border-b border-white/15 pb-4">
+            <p class="text-xs font-cinzel uppercase tracking-wider text-[#f6e2b3]">
+              Video Pause Frame &amp; Custom Sound (ویڈیو روکنا اور ساؤنڈ)
+            </p>
+            <div class="flex items-center justify-between text-xs font-cinzel">
+              <label for="video-seek-range">Freeze / Jump Time (وقت)</label>
+              <span id="video-seek-label" class="text-[#f6e2b3]">0.0s</span>
+            </div>
+            <input
+              id="video-seek-range"
+              type="range"
+              min="0"
+              max="60"
+              step="0.5"
+              value="0"
+              class="w-full cursor-pointer accent-amber-400"
+            />
+            <div class="flex items-center gap-2 pt-1">
+              <button
+                id="studio-toggle-play-btn"
+                type="button"
+                class="rounded-full border border-white/30 px-3 py-1 text-xs font-cinzel uppercase hover:border-[#f6e2b3] cursor-pointer"
+              >
+                ⏸ Pause Video
+              </button>
+              <label
+                for="audio-file-input"
+                class="rounded-full border border-white/30 px-3 py-1 text-xs font-cinzel uppercase hover:border-[#f6e2b3] cursor-pointer"
+              >
+                ♪ Upload Sound File
+              </label>
+            </div>
+            <p id="sound-track-status" class="text-[11px] text-white/70">
+              No custom audio file loaded yet — tap "+Sound" or "Upload Sound File" to add MP3/WAV/M4A.
+            </p>
+          </div>
+
+          <!-- 1. Text Size & Font Selector -->
+          <div class="space-y-2.5 border-b border-white/15 pb-4">
+            <div class="flex items-center justify-between text-xs font-cinzel uppercase tracking-wider">
+              <label for="font-scale-range">Text Size (چھوٹا / بڑا)</label>
+              <span id="font-scale-label" class="text-[#f6e2b3]">100%</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="font-smaller-btn" type="button" class="rounded-full border border-white/30 px-2.5 py-0.5 text-xs font-cinzel hover:border-[#f6e2b3] cursor-pointer">A-</button>
+              <input
+                id="font-scale-range"
+                type="range"
+                min="0.75"
+                max="1.35"
+                step="0.05"
+                value="1"
+                class="w-full cursor-pointer accent-amber-400"
+              />
+              <button id="font-larger-btn" type="button" class="rounded-full border border-white/30 px-2.5 py-0.5 text-xs font-cinzel hover:border-[#f6e2b3] cursor-pointer">A+</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div>
+                <label for="en-font-select" class="block text-xs font-cinzel uppercase tracking-wider mb-1">
+                  English Font
+                </label>
+                <select
+                  id="en-font-select"
+                  class="w-full rounded-xl border border-white/30 bg-[#1f1611] px-2.5 py-1.5 text-sm text-white focus:outline-none"
+                >
+                  <option value="'Cormorant Garamond', Georgia, serif">Cormorant Garamond</option>
+                  <option value="'Cinzel', serif">Cinzel Royal</option>
+                  <option value="'Playfair Display', serif">Playfair Display</option>
+                  <option value="'Great Vibes', cursive">Great Vibes Calligraphic</option>
+                </select>
+              </div>
+              <div>
+                <label for="ur-font-select" class="block text-xs font-cinzel uppercase tracking-wider mb-1">
+                  Urdu Font
+                </label>
+                <select
+                  id="ur-font-select"
+                  class="w-full rounded-xl border border-white/30 bg-[#1f1611] px-2.5 py-1.5 text-sm text-white focus:outline-none"
+                >
+                  <option value="'Noto Nastaliq Urdu', serif">Noto Nastaliq Urdu</option>
+                  <option value="'Amiri', 'Noto Nastaliq Urdu', serif">Amiri Naskh</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Scratch Calendar Reel Design (Heart / Square / Arch), Placement & Position -->
+          <div class="space-y-2.5 border-b border-white/15 pb-4">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-cinzel uppercase tracking-wider text-[#f6e2b3]">
+                Scratch Calendar Reel (کیلنڈر ریل ڈیزائن)
+              </p>
+              <button
+                id="reset-scratch-btn"
+                type="button"
+                class="rounded-full border border-white/30 px-2.5 py-0.5 text-[10px] font-cinzel uppercase hover:border-[#f6e2b3] cursor-pointer"
+              >
+                ↻ Reset Scratch
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 text-xs font-cinzel">
+              <label class="flex items-center gap-2 cursor-pointer py-1">
+                <input id="toggle-calendar-widget" type="checkbox" checked class="accent-amber-400" />
+                <span>Show Calendar</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer py-1">
+                <input id="toggle-scratch-cover" type="checkbox" checked class="accent-amber-400" />
+                <span>Scratch Foil Cover</span>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="cal-design-select" class="block text-[11px] font-cinzel uppercase mb-1">Calendar Design (ڈیزائن)</label>
+                <select id="cal-design-select" class="w-full rounded-lg border border-white/25 bg-[#1f1611] px-2 py-1 text-xs text-white">
+                  <option value="arch">Arch Frame (محراب)</option>
+                  <option value="square">Square Frame (چوکور)</option>
+                  <option value="heart">Heart Shape (دل)</option>
+                </select>
+              </div>
+              <div>
+                <label for="cal-place-select" class="block text-[11px] font-cinzel uppercase mb-1">Section Placement (جگہ)</label>
+                <select id="cal-place-select" class="w-full rounded-lg border border-white/25 bg-[#1f1611] px-2 py-1 text-xs text-white">
+                  <option value="hero">Hero (Top Center)</option>
+                  <option value="footer">Footer Details</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label for="cal-scale-range" class="block text-[10px] font-cinzel uppercase mb-1">Size (<span id="cal-scale-label">100%</span>)</label>
+                <input id="cal-scale-range" type="range" min="0.7" max="1.2" step="0.05" value="1" class="w-full cursor-pointer accent-amber-400" />
+              </div>
+              <div>
+                <label for="cal-x-range" class="block text-[10px] font-cinzel uppercase mb-1">X (<span id="cal-x-label">0px</span>)</label>
+                <input id="cal-x-range" type="range" min="-110" max="110" step="5" value="0" class="w-full cursor-pointer accent-amber-400" />
+              </div>
+              <div>
+                <label for="cal-y-range" class="block text-[10px] font-cinzel uppercase mb-1">Y (<span id="cal-y-label">0px</span>)</label>
+                <input id="cal-y-range" type="range" min="-120" max="120" step="5" value="0" class="w-full cursor-pointer accent-amber-400" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="edit-cal-title-en" class="block text-[11px] font-cinzel uppercase mb-0.5">Calendar Title (EN)</label>
+                <input id="edit-cal-title-en" type="text" value="Save The Date • Dec 2026" class="w-full rounded-lg border border-white/25 bg-black/30 px-2 py-1 text-xs text-white" />
+              </div>
+              <div>
+                <label for="edit-cal-title-ur" class="block text-[11px] font-urdu text-xs mb-0.5">کیلنڈر عنوان (اردو)</label>
+                <input id="edit-cal-title-ur" type="text" dir="rtl" value="تاریخ محفوظ کریں • دسمبر ۲۰۲۶ء" class="w-full rounded-lg border border-white/25 bg-black/30 px-2 py-1 text-xs text-white font-urdu" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Effects & Roll / Reverse -->
+          <div class="space-y-2 border-b border-white/15 pb-4">
+            <p class="text-xs font-cinzel uppercase tracking-wider text-[#f6e2b3]">
+              Floating &amp; Roll Effects (On / Off)
+            </p>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="particle-style-select" class="block text-[11px] font-cinzel uppercase mb-1">Floating Effect Style</label>
+                <select id="particle-style-select" class="w-full rounded-lg border border-white/25 bg-[#1f1611] px-2 py-1 text-xs text-white">
+                  <option value="motes">Golden Motes</option>
+                  <option value="petals">Rose Petals (پھولوں کی پتیاں)</option>
+                  <option value="hearts">Floating Hearts (دل)</option>
+                  <option value="off">Off (بند)</option>
+                </select>
+              </div>
+              <div class="flex flex-col justify-end text-xs font-cinzel">
+                <label class="flex items-center gap-2 cursor-pointer py-1">
+                  <input id="toggle-calendar-roll" type="checkbox" checked class="accent-amber-400" />
+                  <span>Calendar Roll</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 text-xs font-cinzel pt-1">
+              <label class="flex items-center gap-2 cursor-pointer py-1">
+                <input id="toggle-zoom" type="checkbox" class="accent-amber-400" />
+                <span>Slow Ken Burns</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer py-1">
+                <input id="toggle-ornaments" type="checkbox" checked class="accent-amber-400" />
+                <span>Dividers</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer py-1">
+                <input id="toggle-menu" type="checkbox" checked class="accent-amber-400" />
+                <span>Event Menu</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer py-1">
+                <input id="toggle-action-buttons" type="checkbox" checked class="accent-amber-400" />
+                <span>Map &amp; WhatsApp</span>
+              </label>
+            </div>
+
+            <div class="flex items-center justify-between text-xs font-cinzel uppercase tracking-wider pt-1">
+              <label for="start-delay-range">Text Start Delay</label>
+              <span id="start-delay-label" class="text-[#f6e2b3]">0.5s</span>
+            </div>
+            <input
+              id="start-delay-range"
+              type="range"
+              min="0"
+              max="10"
+              step="0.5"
+              value="0.5"
+              class="w-full cursor-pointer accent-amber-400"
+            />
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button
+                id="replay-from-delay-btn"
+                type="button"
+                class="rounded-full border border-white/30 px-3 py-1 text-[11px] font-cinzel uppercase text-white hover:border-[#f6e2b3] cursor-pointer"
+              >
+                ↻ Calendar Roll
+              </button>
+              <button
+                id="reverse-roll-btn"
+                type="button"
+                class="rounded-full border border-white/30 px-3 py-1 text-[11px] font-cinzel uppercase text-white hover:border-[#f6e2b3] cursor-pointer"
+              >
+                ↺ Calendar Reverse
+              </button>
+            </div>
+          </div>
+
+          <!-- 4. Editable Couple, Venue, Hosts, Map & WhatsApp -->
+          <div class="space-y-2.5">
+            <p class="text-xs font-cinzel uppercase tracking-wider text-[#f6e2b3]">
+              Couple, Venue, Hosts, Map &amp; WhatsApp
+            </p>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="edit-bride-en" class="block text-[11px] font-cinzel uppercase mb-0.5">Bride (EN)</label>
+                <input id="edit-bride-en" type="text" value="Zainab" class="w-full rounded-lg border border-white/25 bg-black/30 px-2.5 py-1 text-sm text-white" />
+              </div>
+              <div>
+                <label for="edit-groom-en" class="block text-[11px] font-cinzel uppercase mb-0.5">Groom (EN)</label>
+                <input id="edit-groom-en" type="text" value="Hamza" class="w-full rounded-lg border border-white/25 bg-black/30 px-2.5 py-1 text-sm text-white" />
+              </div>
+              <div>
+                <label for="edit-bride-ur" class="block text-[11px] font-urdu text-xs mb-0.5">دلہن (اردو)</label>
+                <input id="edit-bride-ur" type="text" dir="rtl" value="زینب" class="w-full rounded-lg border border-white/25 bg-black/30 px-2.5 py-1 text-sm text-white font-urdu" />
+              </div>
+              <div>
+                <label for="edit-groom-ur" class="block text-[11px] font-urdu text-xs mb-0.5">دولہا (اردو)</label>
+                <input id="edit-groom-ur" type="text" dir="rtl" value="حمزہ" class="w-full rounded-lg border border-white/25 bg-black/30 px-2.5 py-1 text-sm text-white font-urdu" />
+              </div>
+            </div>
+
+            <div>
+              <label for="edit-hosts-en" class="block text-[11px] font-cinzel uppercase mb-0.5">Hosts / Family Members (EN)</label>
+              <input
+                id="edit-hosts-en"
+                type="text"
+                value="Hosted by Tariq Mehmood, Farhana Tariq &amp; Family"
+                class="w-full rounded-lg border border-white/25 bg-black/30 px-2.5 py-1 text-xs text-white"
+              />
+            </div>
+            <div>
+              <label for="edit-hosts-ur" class="block text-[11px] font-urdu text-xs mb-0.5">میزبان / گھر کے افراد (اردو)</label>
+              <input
+                id="edit-hosts-ur"
+                type="text"
+                dir="rtl"
+                value="میزبان: طارق محمود، فرحانہ طارق و اہلِ خانہ"
+                class="w-full rounded-lg border border-white/25 bg-black/30 px-2.5 py-1 text-xs text-white font-urdu"
+              />
+            </div>
+
+            <div>
+              <label for="edit-venue-en" class="block text-[11px] font-cinzel uppercase mb-0.5">Venue (EN)</label>
+              <input id="edit-venue-en" type="text" value="The Royal Marquee, Clifton, Karachi" class="w-full rounded-lg border border-white/25 bg-black/30 px-2.5 py-1 text-sm text-white" />
+            </div>
+            <div>
+              <label for="edit-venue-ur" class="block text-[11px] font-urdu text-xs mb-0.5">مقام (اردو)</label>
+              <input id="edit-venue-ur" type="text" dir="rtl" value="دی رائل مارکی، کلفٹن، کراچی" class="w-full rounded-lg border border-white/25 bg-black/30 px-2.5 py-1 text-sm text-white font-urdu" />
+            </div>
+            <div>
+              <label for="edit-map-url" class="block text-[11px] font-cinzel uppercase mb-0.5">Google Maps Link</label>
+              <input id="edit-map-url" type="url" value="https://maps.google.com/?q=Clifton+Karachi" class="w-full rounded-lg border border-white/25 bg-black/30 px-2.5 py-1 text-sm text-white" />
+            </div>
+            <div>
+              <label for="edit-whatsapp-number" class="block text-[11px] font-cinzel uppercase mb-0.5">WhatsApp Number (e.g. 923001234567)</label>
+              <input id="edit-whatsapp-number" type="text" value="923001234567" class="w-full rounded-lg border border-white/25 bg-black/30 px-2.5 py-1 text-sm text-white" />
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-white/20 flex items-center justify-between gap-2">
+          <button
+            id="reset-studio-btn"
+            type="button"
+            class="rounded-full border border-white/30 px-3.5 py-1.5 text-xs font-cinzel uppercase text-white hover:border-[#f6e2b3] cursor-pointer"
+          >
+            Reset Defaults
+          </button>
+          <button
+            id="apply-studio-btn"
+            type="button"
+            class="rounded-full bg-[#f6e2b3] px-4 py-1.5 text-xs font-cinzel font-semibold uppercase text-[#1b110b] cursor-pointer"
+          >
+            Apply Template
+          </button>
+        </div>
+      </aside>
+
+      <!-- ==================================================================
+           3. MAIN FLOATING CONTENT LAYER (9:16 Vertical Stage)
+           ================================================================== -->
+      <main id="invitation-content" class="relative z-10 w-full">
+
+        <!-- HERO SECTION -->
+        <section
+          id="hero-section"
+          class="min-h-screen w-full flex flex-col items-center justify-center text-center px-4 pt-32 pb-14"
+        >
+          <p class="curtain-reveal-item text-float-shadow font-cinzel text-[11px] tracking-[0.28em] uppercase mb-2">
+            <span class="lang-en">Together With Their Families</span>
+            <span class="lang-ur font-urdu text-base">اہلِ خانہ کی جانب سے پرخلوص دعوت</span>
+          </p>
+
+          <div class="curtain-reveal-item ornament-line w-32 my-2"></div>
+
+          <h1 class="curtain-reveal-item text-float-shadow font-cinzel text-4xl sm:text-5xl font-semibold tracking-[0.06em] leading-tight">
+            <span class="lang-en">
+              <span id="display-bride-en">Zainab</span>
+              <span class="text-gold-shimmer italic font-normal mx-1.5">&amp;</span>
+              <span id="display-groom-en">Hamza</span>
+            </span>
+            <span class="lang-ur font-urdu text-4xl sm:text-5xl font-bold leading-relaxed">
+              <span id="display-bride-ur">زینب</span>
+              <span class="text-gold-shimmer mx-2">و</span>
+              <span id="display-groom-ur">حمزہ</span>
+            </span>
+          </h1>
+
+          <p class="curtain-reveal-item text-gold-shimmer font-serif-luxury italic text-base sm:text-lg mt-1.5 max-w-[92%]">
+            <span class="lang-en">Request the honor of your presence at their wedding celebrations</span>
+            <span class="lang-ur font-urdu text-lg not-italic">کی مسرت بھری تقریبات میں آپ کی شرکت باعثِ شرف ہوگی</span>
+          </p>
+
+          <div class="curtain-reveal-item ornament-line w-44 my-3.5"></div>
+
+          <div class="curtain-reveal-item text-float-shadow font-cinzel text-xs sm:text-sm tracking-[0.16em] uppercase px-2">
+            <span class="lang-en">Dec 18 – 20, 2026 &bull; <span id="display-venue-en">The Royal Marquee, Clifton, Karachi</span></span>
+            <span class="lang-ur font-urdu text-base">۱۸ تا ۲۰ دسمبر ۲۰۲۶ء &bull; <span id="display-venue-ur">دی رائل مارکی، کلفٹن، کراچی</span></span>
+          </div>
+
+          <!-- SLOT: HERO CALENDAR REEL MOUNT -->
+          <div id="cal-slot-hero" class="w-full flex justify-center mt-5">
+            <div id="calendar-reel-widget" class="curtain-reveal-item cal-design-arch w-full max-w-[285px]">
+              <div class="calendar-reel-frame px-3 pb-3 pt-1 relative">
+                <div class="calendar-ring-binder mb-1.5" aria-hidden="true">
+                  <span class="calendar-ring"></span>
+                  <span class="calendar-ring"></span>
+                  <span class="calendar-ring"></span>
+                  <span class="calendar-ring"></span>
+                </div>
+
+                <div class="flex items-center justify-between text-[10px] uppercase tracking-wider mb-1 px-1">
+                  <span id="cal-drag-handle" class="cursor-move opacity-75 hover:opacity-100" title="Drag to reposition calendar">✥ Move</span>
+                  <span class="text-gold-shimmer font-cinzel font-semibold">
+                    <span class="lang-en" id="display-cal-title-en">Save The Date • Dec 2026</span>
+                    <span class="lang-ur font-urdu text-xs" id="display-cal-title-ur">تاریخ محفوظ کریں • دسمبر ۲۰۲۶ء</span>
+                  </span>
+                  <button id="quick-reveal-cal-btn" type="button" class="opacity-75 hover:opacity-100 underline cursor-pointer text-[9px]">Reveal</button>
+                </div>
+
+                <div class="relative rounded-2xl p-2 border border-current/20">
+                  <div class="grid grid-cols-7 gap-0.5 text-center text-[9px] font-cinzel uppercase opacity-80 mb-1 text-float-shadow">
+                    <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+                  </div>
+                  <div class="grid grid-cols-7 gap-0.5 place-items-center font-cinzel text-float-shadow">
+                    <span class="cal-day-cell opacity-35">30</span>
+                    <span class="cal-day-cell">1</span>
+                    <span class="cal-day-cell">2</span>
+                    <span class="cal-day-cell">3</span>
+                    <span class="cal-day-cell">4</span>
+                    <span class="cal-day-cell">5</span>
+                    <span class="cal-day-cell">6</span>
+
+                    <span class="cal-day-cell">7</span>
+                    <span class="cal-day-cell">8</span>
+                    <span class="cal-day-cell">9</span>
+                    <span class="cal-day-cell">10</span>
+                    <span class="cal-day-cell">11</span>
+                    <span class="cal-day-cell">12</span>
+                    <span class="cal-day-cell">13</span>
+
+                    <span class="cal-day-cell">14</span>
+                    <span class="cal-day-cell">15</span>
+                    <span class="cal-day-cell">16</span>
+                    <span class="cal-day-cell">17</span>
+                    <span class="cal-day-cell highlight-date" title="Mayun & Mehndi">18</span>
+                    <span class="cal-day-cell highlight-date" title="Nikah & Baraat">19</span>
+                    <span class="cal-day-cell highlight-date" title="Walima">20</span>
+
+                    <span class="cal-day-cell">21</span>
+                    <span class="cal-day-cell">22</span>
+                    <span class="cal-day-cell">23</span>
+                    <span class="cal-day-cell">24</span>
+                    <span class="cal-day-cell">25</span>
+                    <span class="cal-day-cell">26</span>
+                    <span class="cal-day-cell">27</span>
+                  </div>
+                  <p class="mt-1.5 text-center text-[10px] text-gold-shimmer font-serif-luxury italic">
+                    <span class="lang-en" id="cal-couple-caption-en">Zainab &amp; Hamza • 18, 19 &amp; 20 Dec</span>
+                    <span class="lang-ur font-urdu text-xs not-italic" id="cal-couple-caption-ur">زینب اور حمزہ • ۱۸، ۱۹ اور ۲۰ دسمبر</span>
+                  </p>
+
+                  <canvas id="scratch-canvas" aria-label="Scratch to reveal wedding dates"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="curtain-reveal-item action-links-row mt-5 flex flex-wrap items-center justify-center gap-2.5">
+            <a
+              id="hero-map-link"
+              href="https://maps.google.com/?q=Clifton+Karachi"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="ghost-control rounded-full px-4 py-1 text-[11px] font-cinzel tracking-[0.16em] uppercase"
+            >
+              <span class="lang-en">📍 Open Map</span>
+              <span class="lang-ur font-urdu text-sm">📍 میپ دیکھیں</span>
+            </a>
+            <a
+              id="hero-whatsapp-link"
+              href="https://wa.me/923001234567?text=Assalamu%20Alaikum%2C%20regarding%20Zainab%20%26%20Hamza%20wedding%20invitation."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="ghost-control rounded-full px-4 py-1 text-[11px] font-cinzel tracking-[0.16em] uppercase"
+            >
+              <span class="lang-en">💬 WhatsApp</span>
+              <span class="lang-ur font-urdu text-sm">💬 واٹس ایپ رابطہ</span>
+            </a>
+          </div>
+
+          <a
+            href="#dynamic-events-container"
+            class="curtain-reveal-item mt-6 inline-flex flex-col items-center gap-0.5 text-float-shadow hover:text-gold-shimmer transition"
+          >
+            <span class="lang-en font-cinzel text-[10px] tracking-[0.24em] uppercase">Scroll to Celebrations</span>
+            <span class="lang-ur font-urdu text-sm">تقریبات کی تفصیل دیکھیں</span>
+            <span class="text-gold-shimmer text-base leading-none">↓</span>
+          </a>
+        </section>
+
+        <!-- DYNAMIC EVENTS CONTAINER (Renders 1, 2, 3, 4, 5 or Any Number of Events) -->
+        <div id="dynamic-events-container"></div>
+
+        <!-- FINAL DETAILS, HOSTS, MAP & WHATSAPP SECTION -->
+        <footer
+          id="final-details"
+          class="min-h-[75vh] w-full flex flex-col items-center justify-center text-center px-5 pt-16 pb-20"
+        >
+          <div id="cal-slot-footer" class="w-full flex justify-center mb-5"></div>
+          <p class="curtain-reveal-item text-gold-shimmer font-cinzel text-[11px] tracking-[0.28em] uppercase mb-1.5">
+            <span class="lang-en">Venue, Map &amp; RSVP</span>
+            <span class="lang-ur font-urdu text-base">مقام، میپ اور رابطہ</span>
+          </p>
+          <h2 class="curtain-reveal-item text-float-shadow font-cinzel text-2xl sm:text-4xl font-semibold tracking-[0.1em]">
+            <span class="lang-en">We Await Your Presence</span>
+            <span class="lang-ur font-urdu text-3xl font-bold">آپ کی تشریف آوری کے منتظر</span>
+          </h2>
+
+          <div class="curtain-reveal-item ornament-line w-36 my-4"></div>
+
+          <p class="curtain-reveal-item text-float-shadow font-serif-luxury text-lg sm:text-xl">
+            <span class="lang-en"><span id="footer-venue-en">The Royal Marquee, Clifton, Karachi</span></span>
+            <span class="lang-ur font-urdu text-xl"><span id="footer-venue-ur">دی رائل مارکی، کلفٹن، کراچی</span></span>
+          </p>
+
+          <p class="curtain-reveal-item text-gold-shimmer font-serif-luxury italic text-base mt-2 max-w-xs">
+            <span class="lang-en">Your prayers and presence are our greatest gift.</span>
+            <span class="lang-ur font-urdu text-lg not-italic">آپ کی دعائیں اور محبتیں ہی ہمارے لیے سب سے بڑا تحفہ ہیں</span>
+          </p>
+
+          <div class="curtain-reveal-item action-links-row mt-6 flex flex-wrap items-center justify-center gap-2.5">
+            <a
+              id="footer-map-link"
+              href="https://maps.google.com/?q=Clifton+Karachi"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="ghost-control rounded-full px-4 py-1.5 text-[11px] font-cinzel tracking-[0.16em] uppercase"
+            >
+              <span class="lang-en">📍 Google Maps</span>
+              <span class="lang-ur font-urdu text-sm">📍 میپ لوکیشن</span>
+            </a>
+            <a
+              id="footer-whatsapp-link"
+              href="https://wa.me/923001234567?text=Assalamu%20Alaikum%2C%20regarding%20Zainab%20%26%20Hamza%20wedding%20invitation."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="ghost-control rounded-full px-4 py-1.5 text-[11px] font-cinzel tracking-[0.16em] uppercase"
+            >
+              <span class="lang-en">💬 WhatsApp</span>
+              <span class="lang-ur font-urdu text-sm">💬 واٹس ایپ رابطہ</span>
+            </a>
+            <button
+              id="copy-invite-link-btn"
+              type="button"
+              class="ghost-control rounded-full px-4 py-1.5 text-[11px] font-cinzel tracking-[0.16em] uppercase cursor-pointer"
+            >
+              <span class="lang-en">Copy Link</span>
+              <span class="lang-ur font-urdu text-sm">لنک کاپی کریں</span>
+            </button>
+            <a
+              href="#hero-section"
+              class="ghost-control rounded-full px-4 py-1.5 text-[11px] font-cinzel tracking-[0.16em] uppercase"
+            >
+              <span class="lang-en">Top</span>
+              <span class="lang-ur font-urdu text-sm">اوپر</span>
+            </a>
+          </div>
+
+          <!-- Hosts / Family Members Line Above Final Line -->
+          <p
+            id="hosts-display-line"
+            class="curtain-reveal-item text-float-shadow font-serif-luxury text-sm sm:text-base mt-7 max-w-xs"
+          >
+            <span class="lang-en" id="display-hosts-en">Hosted by Tariq Mehmood, Farhana Tariq &amp; Family</span>
+            <span class="lang-ur font-urdu text-base" id="display-hosts-ur">میزبان: طارق محمود، فرحانہ طارق و اہلِ خانہ</span>
+          </p>
+
+          <!-- Final Line of Invitation -->
+          <p class="curtain-reveal-item text-gold-shimmer font-cinzel text-[10px] tracking-[0.22em] uppercase mt-2 opacity-85">
+            <span class="lang-en">With Warmest Regards &amp; Best Wishes</span>
+            <span class="lang-ur font-urdu text-xs">نیک تمناؤں اور پرخلوص محبتوں کے ساتھ</span>
+          </p>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      const STORAGE_KEY = 'riwaaj_9x16_templates_v2';
+
+      const defaultEvents = [
+        {
+          id: 'event-1',
+          tagEn: 'Celebration I',
+          tagUr: 'پہلی تقریب',
+          titleEn: 'Mayun',
+          titleUr: 'مایوں',
+          dateEn: 'Friday, Dec 18, 2026 • 4:00 PM',
+          dateUr: 'جمعہ، ۱۸ دسمبر ۲۰۲۶ء • شام ۴:۰۰ بجے',
+          descEn: 'Warm marigold hues, traditional dholak melodies, and joyful family blessings.',
+          descUr: 'پیلی چادروں، ڈھولک کی گونج اور دعاؤں کے ساتھ خوشیوں کا آغاز'
+        },
+        {
+          id: 'event-2',
+          tagEn: 'Celebration II',
+          tagUr: 'دوسری تقریب',
+          titleEn: 'Mehndi',
+          titleUr: 'مہندی',
+          dateEn: 'Friday, Dec 18, 2026 • 8:30 PM',
+          dateUr: 'جمعہ، ۱۸ دسمبر ۲۰۲۶ء • رات ۸:۳۰ بجے',
+          descEn: 'An evening of vibrant lanterns, fragrant henna, music, and festive dance.',
+          descUr: 'چراغاں، مہندی کی خوشبو اور محفلِ موسیقی کی رنگارنگ شام'
+        },
+        {
+          id: 'event-3',
+          tagEn: 'Sacred Vows',
+          tagUr: 'عقدِ نکاح',
+          titleEn: 'Nikah',
+          titleUr: 'نکاح',
+          dateEn: 'Saturday, Dec 19, 2026 • 5:30 PM',
+          dateUr: 'ہفتہ، ۱۹ دسمبر ۲۰۲۶ء • شام ۵:۳۰ بجے',
+          descEn: 'Joining two hearts in sacred matrimony surrounded by heartfelt prayers.',
+          descUr: 'دعاؤں اور محبتوں کے سائے میں دو دلوں کے مقدس بندھن کی تقریب'
+        },
+        {
+          id: 'event-4',
+          tagEn: 'Grand Procession',
+          tagUr: 'شاہی آمد',
+          titleEn: 'Baraat',
+          titleUr: 'بارات',
+          dateEn: 'Saturday, Dec 19, 2026 • 8:00 PM',
+          dateUr: 'ہفتہ، ۱۹ دسمبر ۲۰۲۶ء • رات ۸:۰۰ بجے',
+          descEn: 'A regal arrival, warm welcome, and an unforgettable feast in honor of the couple.',
+          descUr: 'پُرتپاک استقبال، شہنائی کی لے اور یادگار ضیافتِ عروسی'
+        },
+        {
+          id: 'event-5',
+          tagEn: 'Reception Banquet',
+          tagUr: 'دعوتِ ولیمہ',
+          titleEn: 'Walima',
+          titleUr: 'ولیمہ',
+          dateEn: 'Sunday, Dec 20, 2026 • 8:30 PM',
+          dateUr: 'اتوار، ۲۰ دسمبر ۲۰۲۶ء • رات ۸:۳۰ بجے',
+          descEn: 'Celebrating new beginnings with grace, warmth, and timeless hospitality.',
+          descUr: 'نئی زندگی کے آغاز پر خلوص، وقار اور محبت بھری میزبانی'
+        }
+      ];
+
+      const state = {
+        lang: 'en',
+        theme: 'espresso',
+        customColor: '#2b1810',
+        startDelay: 0.5,
+        fontScale: 1,
+        enFont: "'Cormorant Garamond', Georgia, serif",
+        urFont: "'Noto Nastaliq Urdu', serif",
+        calendarRoll: true,
+        calDesign: 'arch',
+        particleStyle: 'motes',
+        zoom: false,
+        ornaments: true,
+        menu: true,
+        actionButtons: true,
+        showCalendarWidget: true,
+        scratchCover: true,
+        calSlot: 'hero',
+        calX: 0,
+        calY: 0,
+        calScale: 1,
+        mapUrl: 'https://maps.google.com/?q=Clifton+Karachi',
+        whatsappNumber: '923001234567',
+        mediaMode: 'video',
+        uploadedMediaUrl: null,
+        uploadedAudioUrl: null,
+        events: JSON.parse(JSON.stringify(defaultEvents))
+      };
+
+      const themes = {
+        espresso: {
+          main: '#24140d',
+          accent: '#6b3e19',
+          border: 'rgba(36, 20, 13, 0.55)',
+          shadowMain: '0 1px 10px rgba(255, 255, 255, 0.88), 0 0 22px rgba(255, 250, 240, 0.78)',
+          shadowAccent: '0 1px 12px rgba(255, 255, 255, 0.92), 0 0 24px rgba(255, 248, 230, 0.82)'
+        },
+        emerald: {
+          main: '#0d3b2e',
+          accent: '#1b6b52',
+          border: 'rgba(13, 59, 46, 0.55)',
+          shadowMain: '0 1px 10px rgba(255, 255, 255, 0.88), 0 0 20px rgba(235, 255, 248, 0.78)',
+          shadowAccent: '0 1px 12px rgba(255, 255, 255, 0.92), 0 0 22px rgba(220, 250, 238, 0.82)'
+        },
+        maroon: {
+          main: '#5c1424',
+          accent: '#99243d',
+          border: 'rgba(92, 20, 36, 0.55)',
+          shadowMain: '0 1px 10px rgba(255, 255, 255, 0.88), 0 0 20px rgba(255, 240, 244, 0.78)',
+          shadowAccent: '0 1px 12px rgba(255, 255, 255, 0.92), 0 0 22px rgba(225, 235, 240, 0.82)'
+        },
+        navy: {
+          main: '#102542',
+          accent: '#234c85',
+          border: 'rgba(16, 37, 66, 0.55)',
+          shadowMain: '0 1px 10px rgba(255, 255, 255, 0.88), 0 0 20px rgba(235, 244, 255, 0.78)',
+          shadowAccent: '0 1px 12px rgba(255, 255, 255, 0.92), 0 0 22px rgba(225, 238, 255, 0.82)'
+        },
+        golden: {
+          main: '#f6e2b3',
+          accent: '#e5c17b',
+          border: 'rgba(246, 226, 179, 0.65)',
+          shadowMain: '0 2px 12px rgba(0, 0, 0, 0.85), 0 0 24px rgba(0, 0, 0, 0.65)',
+          shadowAccent: '0 2px 14px rgba(0, 0, 0, 0.9), 0 0 26px rgba(0, 0, 0, 0.7)'
+        },
+        silver: {
+          main: '#edf2f7',
+          accent: '#cbd5e1',
+          border: 'rgba(237, 242, 247, 0.65)',
+          shadowMain: '0 2px 12px rgba(0, 0, 0, 0.85), 0 0 24px rgba(0, 0, 0, 0.65)',
+          shadowAccent: '0 2px 14px rgba(0, 0, 0, 0.9), 0 0 26px rgba(0, 0, 0, 0.7)'
+        },
+        ivory: {
+          main: '#fffdf9',
+          accent: '#f6e2b3',
+          border: 'rgba(255, 253, 249, 0.65)',
+          shadowMain: '0 2px 12px rgba(0, 0, 0, 0.85), 0 0 24px rgba(0, 0, 0, 0.65)',
+          shadowAccent: '0 2px 14px rgba(0, 0, 0, 0.9), 0 0 26px rgba(0, 0, 0, 0.7)'
+        }
+      };
+
+      const toastEl = document.getElementById('status-toast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.remove('opacity-0');
+        toastEl.classList.add('opacity-100');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('opacity-100');
+          toastEl.classList.add('opacity-0');
+        }, 2400);
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderEventsAndMenu() {
+        const container = document.getElementById('dynamic-events-container');
+        const menu = document.getElementById('event-menu');
+        container.innerHTML = '';
+        menu.innerHTML = '';
+
+        state.events.forEach((ev, idx) => {
+          const secId = ev.id || `event-${idx + 1}`;
+          const section = document.createElement('section');
+          section.id = secId;
+          section.className = 'min-h-[85vh] w-full flex flex-col items-center justify-center text-center px-5 py-16';
+          section.innerHTML = `
+            <p class="curtain-reveal-item text-gold-shimmer font-cinzel text-[11px] tracking-[0.28em] uppercase mb-1.5">
+              <span class="lang-en">${escapeHtml(ev.tagEn)}</span>
+              <span class="lang-ur font-urdu text-base">${escapeHtml(ev.tagUr)}</span>
+            </p>
+            <h2 class="curtain-reveal-item text-float-shadow font-cinzel text-3xl sm:text-5xl font-semibold tracking-[0.14em] uppercase">
+              <span class="lang-en">${escapeHtml(ev.titleEn)}</span>
+              <span class="lang-ur font-urdu text-4xl font-bold">${escapeHtml(ev.titleUr)}</span>
+            </h2>
+            <div class="curtain-reveal-item ornament-line w-32 my-3.5"></div>
+            <p class="curtain-reveal-item text-float-shadow font-serif-luxury text-lg sm:text-xl">
+              <span class="lang-en">${escapeHtml(ev.dateEn)}</span>
+              <span class="lang-ur font-urdu text-xl">${escapeHtml(ev.dateUr)}</span>
+            </p>
+            <p class="curtain-reveal-item text-gold-shimmer font-serif-luxury italic text-base sm:text-lg mt-2 max-w-xs">
+              <span class="lang-en">${escapeHtml(ev.descEn)}</span>
+              <span class="lang-ur font-urdu text-lg not-italic">${escapeHtml(ev.descUr)}</span>
+            </p>
+          `;
+          container.appendChild(section);
+
+          const link = document.createElement('a');
+          link.href = `#${secId}`;
+          link.className = 'nav-link-transparent flex flex-col items-center leading-tight';
+          link.innerHTML = `
+            <span class="lang-ur font-urdu text-xs text-gold-shimmer">${escapeHtml(ev.titleUr)}</span>
+            <span class="lang-en font-cinzel text-[10px] tracking-[0.14em] uppercase">${escapeHtml(ev.titleEn)}</span>
+          `;
+          menu.appendChild(link);
+        });
+
+        const rsvpLink = document.createElement('a');
+        rsvpLink.href = '#final-details';
+        rsvpLink.className = 'nav-link-transparent flex flex-col items-center leading-tight';
+        rsvpLink.innerHTML = `
+          <span class="lang-ur font-urdu text-xs text-gold-shimmer">دعوت</span>
+          <span class="lang-en font-cinzel text-[10px] tracking-[0.14em] uppercase">RSVP</span>
+        `;
+        menu.appendChild(rsvpLink);
+      }
+
+      function renderStudioEventsEditor() {
+        const wrap = document.getElementById('studio-events-editor');
+        wrap.innerHTML = '';
+        state.events.forEach((ev, idx) => {
+          const card = document.createElement('div');
+          card.className = 'rounded-xl border border-white/20 bg-black/30 p-2.5 space-y-1.5';
+          card.innerHTML = `
+            <div class="flex items-center justify-between text-[11px] font-cinzel text-[#f6e2b3]">
+              <span>Event #${idx + 1}</span>
+              <button type="button" data-del-idx="${idx}" class="text-rose-300 hover:text-rose-200 underline cursor-pointer text-[10px]">
+                ✕ Remove
+              </button>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <input type="text" data-ev-idx="${idx}" data-field="titleEn" value="${escapeHtml(ev.titleEn)}" placeholder="Title (EN)" class="rounded border border-white/20 bg-black/40 px-2 py-1 text-xs text-white" />
+              <input type="text" dir="rtl" data-ev-idx="${idx}" data-field="titleUr" value="${escapeHtml(ev.titleUr)}" placeholder="عنوان (اردو)" class="rounded border border-white/20 bg-black/40 px-2 py-1 text-xs text-white font-urdu" />
+              <input type="text" data-ev-idx="${idx}" data-field="dateEn" value="${escapeHtml(ev.dateEn)}" placeholder="Date & Time (EN)" class="rounded border border-white/20 bg-black/40 px-2 py-1 text-xs text-white" />
+              <input type="text" dir="rtl" data-ev-idx="${idx}" data-field="dateUr" value="${escapeHtml(ev.dateUr)}" placeholder="تاریخ و وقت (اردو)" class="rounded border border-white/20 bg-black/40 px-2 py-1 text-xs text-white font-urdu" />
+            </div>
+          `;
+          wrap.appendChild(card);
+        });
+
+        wrap.querySelectorAll('input[data-ev-idx]').forEach((inp) => {
+          inp.addEventListener('input', (e) => {
+            const i = parseInt(e.target.dataset.evIdx, 10);
+            const f = e.target.dataset.field;
+            if (state.events[i] && f) {
+              state.events[i][f] = e.target.value;
+            }
+          });
+        });
+
+        wrap.querySelectorAll('button[data-del-idx]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            const i = parseInt(e.target.dataset.delIdx, 10);
+            if (state.events.length <= 1) {
+              showToast('At least 1 event is required');
+              return;
+            }
+            state.events.splice(i, 1);
+            renderStudioEventsEditor();
+            renderEventsAndMenu();
+            runCurtainReveal(false);
+          });
+        });
+      }
+
+      document.getElementById('add-event-btn').addEventListener('click', () => {
+        const nextNum = state.events.length + 1;
+        state.events.push({
+          id: `event-${Date.now()}`,
+          tagEn: `Celebration ${nextNum}`,
+          tagUr: `تقریب ${nextNum}`,
+          titleEn: `Event ${nextNum}`,
+          titleUr: `تقریب ${nextNum}`,
+          dateEn: 'Dec 20, 2026 • 7:00 PM',
+          dateUr: '۲۰ دسمبر ۲۰۲۶ء • شام ۷:۰۰ بجے',
+          descEn: 'Joyful family gathering and wedding festivities.',
+          descUr: 'خوشیوں بھری محفل اور اہلِ خانہ کی شرکت'
+        });
+        renderStudioEventsEditor();
+        renderEventsAndMenu();
+        runCurtainReveal(false);
+        showToast(`Event #${nextNum} added`);
+      });
+
+      function applyTheme(themeKey, customHex) {
+        const root = document.documentElement;
+        if (themeKey === 'custom' && customHex) {
+          root.style.setProperty('--text-main', customHex);
+          root.style.setProperty('--text-accent', customHex);
+          root.style.setProperty('--control-border', customHex);
+          root.style.setProperty('--text-shadow-main', '0 1px 10px rgba(255, 255, 255, 0.75), 0 2px 14px rgba(0, 0, 0, 0.45)');
+          root.style.setProperty('--text-shadow-accent', '0 1px 12px rgba(255, 255, 255, 0.8), 0 2px 16px rgba(0, 0, 0, 0.5)');
+        } else {
+          const t = themes[themeKey] || themes.espresso;
+          root.style.setProperty('--text-main', t.main);
+          root.style.setProperty('--text-accent', t.accent);
+          root.style.setProperty('--control-border', t.border);
+          root.style.setProperty('--text-shadow-main', t.shadowMain);
+          root.style.setProperty('--text-shadow-accent', t.shadowAccent);
+        }
+
+        document.querySelectorAll('#color-palette-bar .color-swatch').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.theme === themeKey);
+        });
+      }
+
+      function setLanguage(lang) {
+        state.lang = lang;
+        document.body.classList.remove('lang-en', 'lang-ur');
+        document.body.classList.add(lang === 'ur' ? 'lang-ur' : 'lang-en');
+        document.documentElement.lang = lang === 'ur' ? 'ur' : 'en';
+        document.getElementById('btn-lang-en').classList.toggle('active', lang === 'en');
+        document.getElementById('btn-lang-ur').classList.toggle('active', lang === 'ur');
+        if (state.scratchCover) initScratchCanvas();
+      }
+
+      function applyCalendarPlacementAndStyle() {
+        const widget = document.getElementById('calendar-reel-widget');
+        const targetSlot = document.getElementById(`cal-slot-${state.calSlot}`) || document.getElementById('cal-slot-hero');
+        if (widget && targetSlot && widget.parentElement !== targetSlot) {
+          targetSlot.appendChild(widget);
+        }
+
+        widget.classList.remove('cal-design-heart', 'cal-design-square', 'cal-design-arch');
+        widget.classList.add(`cal-design-${state.calDesign}`);
+
+        document.documentElement.style.setProperty('--cal-x', `${state.calX}px`);
+        document.documentElement.style.setProperty('--cal-y', `${state.calY}px`);
+        document.documentElement.style.setProperty('--cal-scale', state.calScale);
+
+        document.body.classList.toggle('hide-calendar-widget', !state.showCalendarWidget);
+
+        const scratchCanvas = document.getElementById('scratch-canvas');
+        if (!state.scratchCover) {
+          scratchCanvas.classList.add('revealed');
+        } else {
+          scratchCanvas.classList.remove('revealed');
+          requestAnimationFrame(() => initScratchCanvas());
+        }
+      }
+
+      function applyFontsAndFeatures() {
+        document.documentElement.style.setProperty('--font-scale', state.fontScale);
+        document.documentElement.style.setProperty('--en-font', state.enFont);
+        document.documentElement.style.setProperty('--ur-font', state.urFont);
+
+        document.body.classList.toggle('hide-ornaments', !state.ornaments);
+        document.body.classList.toggle('hide-menu', !state.menu);
+        document.body.classList.toggle('hide-particles', state.particleStyle === 'off');
+        document.body.classList.toggle('effect-zoom-active', state.zoom);
+        document.body.classList.toggle('hide-action-buttons', !state.actionButtons);
+
+        applyCalendarPlacementAndStyle();
+      }
+
+      function applyTextAndLinks() {
+        const brideEn = document.getElementById('edit-bride-en').value.trim() || 'Zainab';
+        const groomEn = document.getElementById('edit-groom-en').value.trim() || 'Hamza';
+        const brideUr = document.getElementById('edit-bride-ur').value.trim() || 'زینب';
+        const groomUr = document.getElementById('edit-groom-ur').value.trim() || 'حمزہ';
+        const hostsEn = document.getElementById('edit-hosts-en').value.trim() || 'Hosted by Tariq Mehmood, Farhana Tariq & Family';
+        const hostsUr = document.getElementById('edit-hosts-ur').value.trim() || 'میزبان: طارق محمود، فرحانہ طارق و اہلِ خانہ';
+        const venueEn = document.getElementById('edit-venue-en').value.trim() || 'The Royal Marquee, Clifton, Karachi';
+        const venueUr = document.getElementById('edit-venue-ur').value.trim() || 'دی رائل مارکی، کلفٹن، کراچی';
+        const calTitleEn = document.getElementById('edit-cal-title-en').value.trim() || 'Save The Date • Dec 2026';
+        const calTitleUr = document.getElementById('edit-cal-title-ur').value.trim() || 'تاریخ محفوظ کریں • دسمبر ۲۰۲۶ء';
+        const rawMap = document.getElementById('edit-map-url').value.trim();
+        const rawPhone = (document.getElementById('edit-whatsapp-number').value || '').replace(/\D/g, '');
+
+        state.mapUrl = rawMap || `https://maps.google.com/?q=${encodeURIComponent(venueEn)}`;
+        state.whatsappNumber = rawPhone || '923001234567';
+
+        document.getElementById('display-bride-en').textContent = brideEn;
+        document.getElementById('display-groom-en').textContent = groomEn;
+        document.getElementById('display-bride-ur').textContent = brideUr;
+        document.getElementById('display-groom-ur').textContent = groomUr;
+        document.getElementById('display-hosts-en').textContent = hostsEn;
+        document.getElementById('display-hosts-ur').textContent = hostsUr;
+        document.getElementById('display-venue-en').textContent = venueEn;
+        document.getElementById('display-venue-ur').textContent = venueUr;
+        document.getElementById('footer-venue-en').textContent = venueEn;
+        document.getElementById('footer-venue-ur').textContent = venueUr;
+
+        document.getElementById('display-cal-title-en').textContent = calTitleEn;
+        document.getElementById('display-cal-title-ur').textContent = calTitleUr;
+        document.getElementById('cal-couple-caption-en').textContent = `${brideEn} & ${groomEn} • 18, 19 & 20 Dec`;
+        document.getElementById('cal-couple-caption-ur').textContent = `${brideUr} اور ${groomUr} • ۱۸، ۱۹ اور ۲۰ دسمبر`;
+
+        const waMsg = encodeURIComponent(`Assalamu Alaikum, regarding ${brideEn} & ${groomEn} wedding invitation.`);
+        const waHref = `https://wa.me/${state.whatsappNumber}?text=${waMsg}`;
+
+        document.getElementById('hero-map-link').href = state.mapUrl;
+        document.getElementById('footer-map-link').href = state.mapUrl;
+        document.getElementById('hero-whatsapp-link').href = waHref;
+        document.getElementById('footer-whatsapp-link').href = waHref;
+      }
+
+      /* TEMPLATE BUILDER SAVE / LOAD / EXPORT */
+      function collectTemplateConfig() {
+        return {
+          lang: state.lang,
+          theme: state.theme,
+          customColor: state.customColor,
+          startDelay: state.startDelay,
+          fontScale: state.fontScale,
+          enFont: state.enFont,
+          urFont: state.urFont,
+          calendarRoll: state.calendarRoll,
+          calDesign: state.calDesign,
+          particleStyle: state.particleStyle,
+          zoom: state.zoom,
+          ornaments: state.ornaments,
+          menu: state.menu,
+          actionButtons: state.actionButtons,
+          showCalendarWidget: state.showCalendarWidget,
+          scratchCover: state.scratchCover,
+          calSlot: state.calSlot,
+          calX: state.calX,
+          calY: state.calY,
+          calScale: state.calScale,
+          brideEn: document.getElementById('edit-bride-en').value,
+          groomEn: document.getElementById('edit-groom-en').value,
+          brideUr: document.getElementById('edit-bride-ur').value,
+          groomUr: document.getElementById('edit-groom-ur').value,
+          hostsEn: document.getElementById('edit-hosts-en').value,
+          hostsUr: document.getElementById('edit-hosts-ur').value,
+          venueEn: document.getElementById('edit-venue-en').value,
+          venueUr: document.getElementById('edit-venue-ur').value,
+          calTitleEn: document.getElementById('edit-cal-title-en').value,
+          calTitleUr: document.getElementById('edit-cal-title-ur').value,
+          mapUrl: document.getElementById('edit-map-url').value,
+          whatsappNumber: document.getElementById('edit-whatsapp-number').value,
+          events: JSON.parse(JSON.stringify(state.events))
+        };
+      }
+
+      function applyTemplateConfig(cfg) {
+        if (!cfg) return;
+        Object.assign(state, {
+          lang: cfg.lang || 'en',
+          theme: cfg.theme || 'espresso',
+          customColor: cfg.customColor || '#2b1810',
+          startDelay: typeof cfg.startDelay === 'number' ? cfg.startDelay : 0.5,
+          fontScale: typeof cfg.fontScale === 'number' ? cfg.fontScale : 1,
+          enFont: cfg.enFont || "'Cormorant Garamond', Georgia, serif",
+          urFont: cfg.urFont || "'Noto Nastaliq Urdu', serif",
+          calendarRoll: cfg.calendarRoll !== false,
+          calDesign: cfg.calDesign || 'arch',
+          particleStyle: cfg.particleStyle || 'motes',
+          zoom: Boolean(cfg.zoom),
+          ornaments: cfg.ornaments !== false,
+          menu: cfg.menu !== false,
+          actionButtons: cfg.actionButtons !== false,
+          showCalendarWidget: cfg.showCalendarWidget !== false,
+          scratchCover: cfg.scratchCover !== false,
+          calSlot: cfg.calSlot || 'hero',
+          calX: typeof cfg.calX === 'number' ? cfg.calX : 0,
+          calY: typeof cfg.calY === 'number' ? cfg.calY : 0,
+          calScale: typeof cfg.calScale === 'number' ? cfg.calScale : 1,
+          events: Array.isArray(cfg.events) && cfg.events.length > 0
+            ? JSON.parse(JSON.stringify(cfg.events))
+            : JSON.parse(JSON.stringify(defaultEvents))
+        });
+
+        document.getElementById('edit-bride-en').value = cfg.brideEn || 'Zainab';
+        document.getElementById('edit-groom-en').value = cfg.groomEn || 'Hamza';
+        document.getElementById('edit-bride-ur').value = cfg.brideUr || 'زینب';
+        document.getElementById('edit-groom-ur').value = cfg.groomUr || 'حمزہ';
+        document.getElementById('edit-hosts-en').value = cfg.hostsEn || 'Hosted by Tariq Mehmood, Farhana Tariq & Family';
+        document.getElementById('edit-hosts-ur').value = cfg.hostsUr || 'میزبان: طارق محمود، فرحانہ طارق و اہلِ خانہ';
+        document.getElementById('edit-venue-en').value = cfg.venueEn || 'The Royal Marquee, Clifton, Karachi';
+        document.getElementById('edit-venue-ur').value = cfg.venueUr || 'دی رائل مارکی، کلفٹن، کراچی';
+        document.getElementById('edit-cal-title-en').value = cfg.calTitleEn || 'Save The Date • Dec 2026';
+        document.getElementById('edit-cal-title-ur').value = cfg.calTitleUr || 'تاریخ محفوظ کریں • دسمبر ۲۰۲۶ء';
+        document.getElementById('edit-map-url').value = cfg.mapUrl || 'https://maps.google.com/?q=Clifton+Karachi';
+        document.getElementById('edit-whatsapp-number').value = cfg.whatsappNumber || '923001234567';
+
+        document.getElementById('font-scale-range').value = state.fontScale.toFixed(2);
+        document.getElementById('font-scale-label').textContent = `${Math.round(state.fontScale * 100)}%`;
+        document.getElementById('en-font-select').value = state.enFont;
+        document.getElementById('ur-font-select').value = state.urFont;
+        document.getElementById('cal-design-select').value = state.calDesign;
+        document.getElementById('cal-place-select').value = state.calSlot;
+        document.getElementById('cal-scale-range').value = state.calScale;
+        document.getElementById('cal-scale-label').textContent = `${Math.round(state.calScale * 100)}%`;
+        document.getElementById('cal-x-range').value = state.calX;
+        document.getElementById('cal-x-label').textContent = `${state.calX}px`;
+        document.getElementById('cal-y-range').value = state.calY;
+        document.getElementById('cal-y-label').textContent = `${state.calY}px`;
+        document.getElementById('particle-style-select').value = state.particleStyle;
+        document.getElementById('toggle-calendar-roll').checked = state.calendarRoll;
+        document.getElementById('toggle-zoom').checked = state.zoom;
+        document.getElementById('toggle-ornaments').checked = state.ornaments;
+        document.getElementById('toggle-menu').checked = state.menu;
+        document.getElementById('toggle-action-buttons').checked = state.actionButtons;
+        document.getElementById('toggle-calendar-widget').checked = state.showCalendarWidget;
+        document.getElementById('toggle-scratch-cover').checked = state.scratchCover;
+        document.getElementById('start-delay-range').value = state.startDelay;
+        document.getElementById('start-delay-label').textContent = `${state.startDelay.toFixed(1)}s`;
+
+        renderEventsAndMenu();
+        renderStudioEventsEditor();
+        setLanguage(state.lang);
+        applyTheme(state.theme, state.customColor);
+        applyFontsAndFeatures();
+        applyTextAndLinks();
+      }
+
+      function refreshSavedTemplatesDropdown() {
+        const select = document.getElementById('saved-templates-select');
+        const current = select.value;
+        select.innerHTML = '<option value="">— Load Saved Template —</option>';
+        try {
+          const map = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+          Object.keys(map).forEach((name) => {
+            const opt = document.createElement('option');
+            opt.value = name;
+            opt.textContent = name;
+            select.appendChild(opt);
+          });
+          if (current && map[current]) select.value = current;
+        } catch {}
+      }
+
+      document.getElementById('save-template-btn').addEventListener('click', () => {
+        const name = (document.getElementById('template-name-input').value || '').trim() || 'Custom 9:16 Template';
+        try {
+          const map = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+          map[name] = collectTemplateConfig();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+          refreshSavedTemplatesDropdown();
+          document.getElementById('saved-templates-select').value = name;
+          showToast(`Template "${name}" saved`);
+        } catch {
+          showToast('Could not save template');
+        }
+      });
+
+      document.getElementById('load-template-btn').addEventListener('click', () => {
+        const name = document.getElementById('saved-templates-select').value;
+        if (!name) {
+          showToast('Select a saved template first');
+          return;
+        }
+        try {
+          const map = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+          if (map[name]) {
+            applyTemplateConfig(map[name]);
+            runCurtainReveal(false);
+            showToast(`Loaded "${name}"`);
+          }
+        } catch {
+          showToast('Error loading template');
+        }
+      });
+
+      document.getElementById('export-template-html-btn').addEventListener('click', () => {
+        const tplName = (document.getElementById('template-name-input').value || 'wedding-template-9x16').trim();
+        const safeSlug = tplName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'wedding-template-9x16';
+        const snapshot = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([snapshot], { type: 'text/html;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `${safeSlug}.html`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+        showToast(`Exported ${safeSlug}.html`);
+      });
+
+      /* SCRATCH CANVAS */
+      const scratchCanvas = document.getElementById('scratch-canvas');
+      const sCtx = scratchCanvas.getContext('2d');
+      let isScratching = false;
+
+      function initScratchCanvas() {
+        const box = scratchCanvas.parentElement;
+        if (!box) return;
+        const rect = box.getBoundingClientRect();
+        const w = Math.max(180, Math.round(rect.width));
+        const h = Math.max(120, Math.round(rect.height));
+        scratchCanvas.width = w;
+        scratchCanvas.height = h;
+        scratchCanvas.classList.remove('revealed');
+
+        sCtx.globalCompositeOperation = 'source-over';
+        const grad = sCtx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, '#d4af37');
+        grad.addColorStop(0.5, '#f6e2b3');
+        grad.addColorStop(1, '#b8860b');
+        sCtx.fillStyle = grad;
+        sCtx.fillRect(0, 0, w, h);
+
+        for (let i = 0; i < 120; i++) {
+          sCtx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.28)' : 'rgba(90,60,10,0.14)';
+          sCtx.fillRect(Math.random() * w, Math.random() * h, 2, 2);
+        }
+
+        sCtx.fillStyle = '#2b1810';
+        sCtx.textAlign = 'center';
+        sCtx.font = "600 12px 'Cinzel', serif";
+        sCtx.fillText(
+          state.lang === 'ur' ? 'تاریخ دیکھنے کے لیے کھرچیں' : '✦ SCRATCH TO REVEAL ✦',
+          w / 2,
+          h / 2 + 4
+        );
+      }
+
+      function scratchAt(clientX, clientY) {
+        if (!state.scratchCover || scratchCanvas.classList.contains('revealed')) return;
+        const rect = scratchCanvas.getBoundingClientRect();
+        const x = ((clientX - rect.left) / rect.width) * scratchCanvas.width;
+        const y = ((clientY - rect.top) / rect.height) * scratchCanvas.height;
+
+        sCtx.globalCompositeOperation = 'destination-out';
+        sCtx.beginPath();
+        sCtx.arc(x, y, 20, 0, Math.PI * 2);
+        sCtx.fill();
+
+        checkScratchProgress();
+      }
+
+      function checkScratchProgress() {
+        const w = scratchCanvas.width;
+        const h = scratchCanvas.height;
+        if (!w || !h) return;
+        const data = sCtx.getImageData(0, 0, w, h).data;
+        let cleared = 0;
+        const totalPixels = data.length / 16;
+        for (let i = 3; i < data.length; i += 16) {
+          if (data[i] === 0) cleared++;
+        }
+        if (cleared / totalPixels > 0.42) {
+          scratchCanvas.classList.add('revealed');
+          showToast('Dates revealed!');
+        }
+      }
+
+      scratchCanvas.addEventListener('pointerdown', (e) => {
+        isScratching = true;
+        scratchCanvas.setPointerCapture(e.pointerId);
+        scratchAt(e.clientX, e.clientY);
+      });
+      scratchCanvas.addEventListener('pointermove', (e) => {
+        if (isScratching) scratchAt(e.clientX, e.clientY);
+      });
+      scratchCanvas.addEventListener('pointerup', () => {
+        isScratching = false;
+      });
+
+      document.getElementById('quick-reveal-cal-btn').addEventListener('click', () => {
+        scratchCanvas.classList.add('revealed');
+      });
+
+      const dragHandle = document.getElementById('cal-drag-handle');
+      let draggingCal = false;
+      let dragStartX = 0;
+      let dragStartY = 0;
+      let baseCalX = 0;
+      let baseCalY = 0;
+
+      dragHandle.addEventListener('pointerdown', (e) => {
+        draggingCal = true;
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+        baseCalX = state.calX;
+        baseCalY = state.calY;
+        dragHandle.setPointerCapture(e.pointerId);
+      });
+
+      dragHandle.addEventListener('pointermove', (e) => {
+        if (!draggingCal) return;
+        state.calX = Math.max(-110, Math.min(110, Math.round(baseCalX + (e.clientX - dragStartX))));
+        state.calY = Math.max(-120, Math.min(120, Math.round(baseCalY + (e.clientY - dragStartY))));
+        document.documentElement.style.setProperty('--cal-x', `${state.calX}px`);
+        document.documentElement.style.setProperty('--cal-y', `${state.calY}px`);
+        document.getElementById('cal-x-range').value = state.calX;
+        document.getElementById('cal-y-range').value = state.calY;
+        document.getElementById('cal-x-label').textContent = `${state.calX}px`;
+        document.getElementById('cal-y-label').textContent = `${state.calY}px`;
+      });
+
+      dragHandle.addEventListener('pointerup', () => {
+        draggingCal = false;
+      });
+
+      /* CURTAIN REVEAL & CALENDAR ROLL / REVERSE */
+      function triggerCalendarRoll(sectionEl, reverse = false) {
+        if (!sectionEl) return;
+        sectionEl.classList.remove('calendar-roll-anim', 'calendar-reverse-anim');
+        void sectionEl.offsetWidth;
+        if (reverse) {
+          sectionEl.classList.add('calendar-reverse-anim');
+        } else if (state.calendarRoll) {
+          sectionEl.classList.add('calendar-roll-anim');
+        }
+      }
+
+      let revealTimeout = null;
+
+      function runCurtainReveal(reverse = false) {
+        clearTimeout(revealTimeout);
+        ScrollTrigger.getAll().forEach((st) => st.kill());
+        gsap.killTweensOf('.curtain-reveal-item');
+
+        if (reverse) {
+          const visibleItems = document.querySelectorAll('#hero-section .curtain-reveal-item');
+          triggerCalendarRoll(document.getElementById('hero-section'), true);
+          gsap.to(visibleItems, {
+            opacity: 0,
+            filter: 'blur(8px)',
+            y: -18,
+            scale: 0.97,
+            duration: 0.75,
+            stagger: 0.05,
+            ease: 'power2.in'
+          });
+          return;
+        }
+
+        gsap.set('.curtain-reveal-item', {
+          opacity: 0,
+          filter: 'blur(8px)',
+          y: 22,
+          scale: 0.98
+        });
+
+        revealTimeout = setTimeout(() => {
+          const heroItems = document.querySelectorAll('#hero-section .curtain-reveal-item, #main-header .curtain-reveal-item');
+          gsap.to(heroItems, {
+            opacity: 1,
+            filter: 'blur(0px)',
+            y: 0,
+            scale: 1,
+            duration: 0.95,
+            stagger: 0.08,
+            ease: 'power3.out',
+            onComplete: () => {
+              if (state.scratchCover) initScratchCanvas();
+            }
+          });
+
+          triggerCalendarRoll(document.getElementById('hero-section'), false);
+
+          gsap.utils.toArray('#dynamic-events-container section, main footer').forEach((sec) => {
+            const items = sec.querySelectorAll('.curtain-reveal-item');
+            ScrollTrigger.create({
+              trigger: sec,
+              start: 'top 82%',
+              once: true,
+              onEnter: () => {
+                triggerCalendarRoll(sec, false);
+                gsap.to(items, {
+                  opacity: 1,
+                  filter: 'blur(0px)',
+                  y: 0,
+                  scale: 1,
+                  duration: 0.85,
+                  stagger: 0.07,
+                  ease: 'power3.out'
+                });
+              }
+            });
+          });
+
+          ScrollTrigger.refresh();
+        }, state.startDelay * 1000);
+      }
+
+      /* VIDEO PAUSE/PLAY, SEEK & CUSTOM SOUND TRACK */
+      const videoEl = document.getElementById('wedding-video');
+      const photoEl = document.getElementById('wedding-photo-bg');
+      const wrapperEl = document.getElementById('wedding-video-wrapper');
+      const audioEl = document.getElementById('custom-sound-track');
+      const audioBtn = document.getElementById('audio-toggle-btn');
+      const playPauseBtn = document.getElementById('video-playpause-btn');
+      const studioPlayPauseBtn = document.getElementById('studio-toggle-play-btn');
+      const seekRange = document.getElementById('video-seek-range');
+      const seekLabel = document.getElementById('video-seek-label');
+
+      function syncPlayPauseButtons() {
+        const paused = videoEl.paused;
+        playPauseBtn.textContent = paused ? '▶ Play' : '⏸ Pause';
+        studioPlayPauseBtn.textContent = paused ? '▶ Play Video' : '⏸ Pause Video';
+      }
+
+      function toggleVideoPause() {
+        if (state.mediaMode !== 'video') {
+          showToast('Photo background active');
+          return;
+        }
+        if (videoEl.paused) {
+          videoEl.play().catch(() => {});
+          showToast('Video playing');
+        } else {
+          videoEl.pause();
+          showToast(`Video paused at ${videoEl.currentTime.toFixed(1)}s`);
+        }
+        syncPlayPauseButtons();
+      }
+
+      playPauseBtn.addEventListener('click', toggleVideoPause);
+      studioPlayPauseBtn.addEventListener('click', toggleVideoPause);
+      videoEl.addEventListener('play', syncPlayPauseButtons);
+      videoEl.addEventListener('pause', syncPlayPauseButtons);
+
+      videoEl.addEventListener('loadedmetadata', () => {
+        if (Number.isFinite(videoEl.duration) && videoEl.duration > 0) {
+          seekRange.max = videoEl.duration.toFixed(1);
+        }
+      });
+
+      videoEl.addEventListener('timeupdate', () => {
+        if (!seekRange.matches(':active')) {
+          seekRange.value = videoEl.currentTime.toFixed(1);
+          seekLabel.textContent = `${videoEl.currentTime.toFixed(1)}s`;
+        }
+      });
+
+      seekRange.addEventListener('input', () => {
+        const t = parseFloat(seekRange.value) || 0;
+        videoEl.currentTime = t;
+        seekLabel.textContent = `${t.toFixed(1)}s`;
+      });
+
+      document.getElementById('video-file-input').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (state.uploadedMediaUrl) URL.revokeObjectURL(state.uploadedMediaUrl);
+        const url = URL.createObjectURL(file);
+        state.uploadedMediaUrl = url;
+        state.mediaMode = 'video';
+
+        wrapperEl.classList.remove('media-mode-photo');
+        wrapperEl.classList.add('media-mode-video');
+        photoEl.classList.add('hidden');
+        videoEl.classList.remove('hidden');
+        videoEl.src = url;
+        videoEl.load();
+        videoEl.play().catch(() => {});
+        syncPlayPauseButtons();
+        showToast('9:16 Video loaded');
+      });
+
+      document.getElementById('photo-file-input').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (state.uploadedMediaUrl) URL.revokeObjectURL(state.uploadedMediaUrl);
+        const url = URL.createObjectURL(file);
+        state.uploadedMediaUrl = url;
+        state.mediaMode = 'photo';
+
+        wrapperEl.classList.remove('media-mode-video');
+        wrapperEl.classList.add('media-mode-photo');
+        videoEl.pause();
+        videoEl.classList.add('hidden');
+        photoEl.src = url;
+        photoEl.classList.remove('hidden');
+        syncPlayPauseButtons();
+        showToast('9:16 Photo active');
+      });
+
+      document.getElementById('audio-file-input').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (state.uploadedAudioUrl) URL.revokeObjectURL(state.uploadedAudioUrl);
+        const url = URL.createObjectURL(file);
+        state.uploadedAudioUrl = url;
+        audioEl.src = url;
+        audioEl.load();
+        audioEl.play().then(() => {
+          audioBtn.textContent = 'Sound: On';
+        }).catch(() => {});
+        document.getElementById('sound-track-status').textContent = `Loaded sound: ${file.name}`;
+        showToast(`Sound added: ${file.name}`);
+      });
+
+      audioBtn.addEventListener('click', () => {
+        if (state.uploadedAudioUrl) {
+          if (audioEl.paused) {
+            audioEl.play().then(() => {
+              audioBtn.textContent = 'Sound: On';
+              showToast('Custom sound playing');
+            }).catch(() => {});
+          } else {
+            audioEl.pause();
+            audioBtn.textContent = 'Sound: Off';
+            showToast('Custom sound paused');
+          }
+          return;
+        }
+        if (state.mediaMode === 'video') {
+          videoEl.muted = !videoEl.muted;
+          audioBtn.textContent = videoEl.muted ? 'Sound: Off' : 'Sound: On';
+          if (!videoEl.muted) videoEl.play().catch(() => {});
+        } else {
+          showToast('Tap "+Sound" to add an audio track');
+        }
+      });
+
+      document.getElementById('btn-lang-en').addEventListener('click', () => setLanguage('en'));
+      document.getElementById('btn-lang-ur').addEventListener('click', () => setLanguage('ur'));
+
+      document.querySelectorAll('#color-palette-bar .color-swatch').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.theme = btn.dataset.theme;
+          applyTheme(state.theme, state.customColor);
+        });
+      });
+
+      document.getElementById('custom-color-picker').addEventListener('input', (e) => {
+        state.customColor = e.target.value;
+        state.theme = 'custom';
+        applyTheme('custom', state.customColor);
+      });
+
+      const studioDrawer = document.getElementById('studio-drawer');
+      document.getElementById('open-studio-btn').addEventListener('click', () => {
+        refreshSavedTemplatesDropdown();
+        renderStudioEventsEditor();
+        studioDrawer.classList.remove('hidden');
+        studioDrawer.classList.add('flex');
+      });
+      document.getElementById('close-studio-btn').addEventListener('click', () => {
+        studioDrawer.classList.add('hidden');
+        studioDrawer.classList.remove('flex');
+      });
+
+      const fontScaleRange = document.getElementById('font-scale-range');
+      const fontScaleLabel = document.getElementById('font-scale-label');
+      function updateFontScale(val) {
+        state.fontScale = Math.max(0.75, Math.min(1.35, parseFloat(val) || 1));
+        fontScaleRange.value = state.fontScale.toFixed(2);
+        fontScaleLabel.textContent = `${Math.round(state.fontScale * 100)}%`;
+        document.documentElement.style.setProperty('--font-scale', state.fontScale);
+      }
+      fontScaleRange.addEventListener('input', () => updateFontScale(fontScaleRange.value));
+      document.getElementById('font-smaller-btn').addEventListener('click', () => updateFontScale(state.fontScale - 0.05));
+      document.getElementById('font-larger-btn').addEventListener('click', () => updateFontScale(state.fontScale + 0.05));
+
+      document.getElementById('cal-design-select').addEventListener('change', (e) => {
+        state.calDesign = e.target.value;
+        applyCalendarPlacementAndStyle();
+      });
+
+      document.getElementById('cal-place-select').addEventListener('change', (e) => {
+        state.calSlot = e.target.value;
+        applyCalendarPlacementAndStyle();
+      });
+
+      const calScaleRange = document.getElementById('cal-scale-range');
+      calScaleRange.addEventListener('input', () => {
+        state.calScale = parseFloat(calScaleRange.value) || 1;
+        document.getElementById('cal-scale-label').textContent = `${Math.round(state.calScale * 100)}%`;
+        document.documentElement.style.setProperty('--cal-scale', state.calScale);
+      });
+
+      const calXRange = document.getElementById('cal-x-range');
+      calXRange.addEventListener('input', () => {
+        state.calX = parseInt(calXRange.value, 10) || 0;
+        document.getElementById('cal-x-label').textContent = `${state.calX}px`;
+        document.documentElement.style.setProperty('--cal-x', `${state.calX}px`);
+      });
+
+      const calYRange = document.getElementById('cal-y-range');
+      calYRange.addEventListener('input', () => {
+        state.calY = parseInt(calYRange.value, 10) || 0;
+        document.getElementById('cal-y-label').textContent = `${state.calY}px`;
+        document.documentElement.style.setProperty('--cal-y', `${state.calY}px`);
+      });
+
+      document.getElementById('reset-scratch-btn').addEventListener('click', () => {
+        state.scratchCover = true;
+        document.getElementById('toggle-scratch-cover').checked = true;
+        initScratchCanvas();
+        showToast('Scratch foil reset');
+      });
+
+      document.getElementById('particle-style-select').addEventListener('change', (e) => {
+        state.particleStyle = e.target.value;
+        applyFontsAndFeatures();
+      });
+
+      const delayRange = document.getElementById('start-delay-range');
+      const delayLabel = document.getElementById('start-delay-label');
+      delayRange.addEventListener('input', () => {
+        state.startDelay = parseFloat(delayRange.value) || 0;
+        delayLabel.textContent = `${state.startDelay.toFixed(1)}s`;
+      });
+
+      document.getElementById('replay-from-delay-btn').addEventListener('click', () => {
+        if (state.mediaMode === 'video') {
+          videoEl.currentTime = 0;
+          videoEl.play().catch(() => {});
+        }
+        runCurtainReveal(false);
+        showToast(`Calendar roll (${state.startDelay.toFixed(1)}s delay)`);
+      });
+
+      document.getElementById('reverse-roll-btn').addEventListener('click', () => {
+        runCurtainReveal(true);
+        showToast('Calendar reverse effect');
+      });
+
+      document.getElementById('apply-studio-btn').addEventListener('click', () => {
+        state.enFont = document.getElementById('en-font-select').value;
+        state.urFont = document.getElementById('ur-font-select').value;
+        state.calendarRoll = document.getElementById('toggle-calendar-roll').checked;
+        state.calDesign = document.getElementById('cal-design-select').value;
+        state.particleStyle = document.getElementById('particle-style-select').value;
+        state.zoom = document.getElementById('toggle-zoom').checked;
+        state.ornaments = document.getElementById('toggle-ornaments').checked;
+        state.menu = document.getElementById('toggle-menu').checked;
+        state.actionButtons = document.getElementById('toggle-action-buttons').checked;
+        state.showCalendarWidget = document.getElementById('toggle-calendar-widget').checked;
+        state.scratchCover = document.getElementById('toggle-scratch-cover').checked;
+        state.calSlot = document.getElementById('cal-place-select').value;
+
+        renderEventsAndMenu();
+        applyFontsAndFeatures();
+        applyTextAndLinks();
+        runCurtainReveal(false);
+        studioDrawer.classList.add('hidden');
+        studioDrawer.classList.remove('flex');
+        showToast('Template applied');
+      });
+
+      document.getElementById('reset-studio-btn').addEventListener('click', () => {
+        applyTemplateConfig({
+          lang: 'en',
+          theme: 'espresso',
+          customColor: '#2b1810',
+          startDelay: 0.5,
+          fontScale: 1,
+          enFont: "'Cormorant Garamond', Georgia, serif",
+          urFont: "'Noto Nastaliq Urdu', serif",
+          calendarRoll: true,
+          calDesign: 'arch',
+          particleStyle: 'motes',
+          zoom: false,
+          ornaments: true,
+          menu: true,
+          actionButtons: true,
+          showCalendarWidget: true,
+          scratchCover: true,
+          calSlot: 'hero',
+          calX: 0,
+          calY: 0,
+          calScale: 1,
+          events: JSON.parse(JSON.stringify(defaultEvents))
+        });
+        runCurtainReveal(false);
+        showToast('Defaults restored');
+      });
+
+      document.getElementById('copy-invite-link-btn').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          showToast('Link copied');
+        } catch {
+          showToast('Copy URL from address bar');
+        }
+      });
+
+      document.getElementById('download-zip-btn').addEventListener('click', async () => {
+        if (typeof JSZip === 'undefined') {
+          showToast('ZIP library unavailable');
+          return;
+        }
+        try {
+          const zip = new JSZip();
+          const htmlSnapshot = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+          zip.file('index.html', htmlSnapshot);
+          zip.file(
+            'README.txt',
+            '9:16 Luxury Wedding Invitation Template Package\nPlace your 9:16 wedding-video.mp4 in the same folder as index.html before hosting.\n'
+          );
+          const blob = await zip.generateAsync({ type: 'blob' });
+          const link = document.createElement('a');
+          link.href = URL.createObjectURL(blob);
+          link.download = 'wedding-template-9x16.zip';
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(link.href), 1500);
+          showToast('9:16 ZIP downloaded');
+        } catch {
+          showToast('Could not generate ZIP');
+        }
+      });
+
+      /* PARTICLE ENGINE */
+      const canvas = document.getElementById('particle-canvas');
+      const ctx = canvas.getContext('2d');
+      let motes = [];
+
+      function resizeCanvas() {
+        const stageRect = document.getElementById('invitation-stage').getBoundingClientRect();
+        canvas.width = Math.max(280, Math.round(stageRect.width));
+        canvas.height = window.innerHeight;
+      }
+
+      function initMotes() {
+        const count = 24;
+        motes = Array.from({ length: count }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 2 + 1.1,
+          vy: -(Math.random() * 0.35 + 0.12),
+          vx: (Math.random() - 0.5) * 0.22,
+          rot: Math.random() * Math.PI * 2,
+          alpha: Math.random() * 0.5 + 0.2
+        }));
+      }
+
+      function drawHeartShape(x, y, size, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(size / 10, size / 10);
+        ctx.beginPath();
+        ctx.moveTo(0, 3);
+        ctx.bezierCurveTo(-5, -2, -10, 2, 0, 9);
+        ctx.bezierCurveTo(10, 2, 5, -2, 0, 3);
+        ctx.fillStyle = `rgba(225, 75, 105, ${alpha})`;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawPetalShape(x, y, size, rot, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, size * 1.4, size * 0.75, 0, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(244, 143, 177, ${alpha})`;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawMotes() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (state.particleStyle !== 'off') {
+          const falling = state.particleStyle === 'petals';
+          for (const m of motes) {
+            m.x += m.vx;
+            m.y += falling ? Math.abs(m.vy) * 1.4 : m.vy;
+            m.rot += 0.015;
+
+            if (!falling && m.y < -12) {
+              m.y = canvas.height + 12;
+              m.x = Math.random() * canvas.width;
+            } else if (falling && m.y > canvas.height + 12) {
+              m.y = -12;
+              m.x = Math.random() * canvas.width;
+            }
+            if (m.x < -12) m.x = canvas.width + 12;
+            if (m.x > canvas.width + 12) m.x = -12;
+
+            if (state.particleStyle === 'hearts') {
+              drawHeartShape(m.x, m.y, m.r * 3.1, m.alpha);
+            } else if (state.particleStyle === 'petals') {
+              drawPetalShape(m.x, m.y, m.r * 2.1, m.rot, m.alpha);
+            } else {
+              ctx.beginPath();
+              ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+              ctx.fillStyle = `rgba(246, 226, 179, ${m.alpha})`;
+              ctx.fill();
+            }
+          }
+        }
+        requestAnimationFrame(drawMotes);
+      }
+
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        initMotes();
+        if (state.scratchCover) initScratchCanvas();
+      });
+
+      resizeCanvas();
+      initMotes();
+      drawMotes();
+      renderEventsAndMenu();
+      renderStudioEventsEditor();
+      refreshSavedTemplatesDropdown();
+      applyTheme(state.theme, state.customColor);
+      applyFontsAndFeatures();
+      applyTextAndLinks();
+      initScratchCanvas();
+      runCurtainReveal(false);
+    })();
+  </script>
+</body>
+</html>
