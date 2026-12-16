@@ -717,7 +717,25 @@
             </label>
             <div class="grid grid-cols-2 gap-2">
               <label class="text-[11px]">Font family<select id="text-font-family" class="mt-1 w-full rounded-lg border border-white/25 bg-[#1f1611] px-2 py-1.5 text-xs text-white"><option value="default">Theme default</option><option value="'Cormorant Garamond', Georgia, serif">Cormorant</option><option value="'Cinzel', serif">Cinzel</option><option value="'Playfair Display', serif">Playfair Display</option><option value="'Great Vibes', cursive">Great Vibes</option><option value="'Noto Nastaliq Urdu', serif">Noto Nastaliq Urdu</option><option value="'Amiri', serif">Amiri</option><option value="Arial, sans-serif">Arial</option></select></label>
-              <label class="text-[11px]">Text colour<input id="text-color-picker" type="color" value="#f6e2b3" class="mt-1 w-full h-8 rounded border border-white/25 bg-black/30" /></label>
+              <label class="text-[11px]">Custom text colour<input id="text-color-picker" type="color" value="#f6e2b3" class="mt-1 w-full h-8 rounded border border-white/25 bg-black/30" /></label>
+            </div>
+            <div class="space-y-2 rounded-xl border border-white/15 bg-white/[0.04] p-2.5">
+              <div class="flex items-center justify-between"><span class="text-[11px] font-semibold text-white">3D / Gradient colour palette</span><span class="text-[9px] text-white/55">Tap a finish</span></div>
+              <div id="text-gradient-palette" class="grid grid-cols-4 gap-2">
+                <button type="button" data-gradient="linear-gradient(135deg,#fff3b0 0%,#d4af37 38%,#8a5b12 68%,#fff0a6 100%)" title="Royal Gold" class="h-8 rounded-lg border border-white/50 shadow-[inset_0_1px_2px_rgba(255,255,255,.8),0_3px_8px_rgba(0,0,0,.45)]" style="background:linear-gradient(135deg,#fff3b0,#d4af37 38%,#8a5b12 68%,#fff0a6)"></button>
+                <button type="button" data-gradient="linear-gradient(135deg,#ffe6d8,#d98c75 38%,#8f4354 72%,#ffd5c5)" title="Rose Gold" class="h-8 rounded-lg border border-white/50 shadow-[inset_0_1px_2px_rgba(255,255,255,.8),0_3px_8px_rgba(0,0,0,.45)]" style="background:linear-gradient(135deg,#ffe6d8,#d98c75 38%,#8f4354 72%,#ffd5c5)"></button>
+                <button type="button" data-gradient="linear-gradient(135deg,#c9ffe0,#16a36a 40%,#07543e 72%,#a6f5d0)" title="Emerald" class="h-8 rounded-lg border border-white/50 shadow-[inset_0_1px_2px_rgba(255,255,255,.8),0_3px_8px_rgba(0,0,0,.45)]" style="background:linear-gradient(135deg,#c9ffe0,#16a36a 40%,#07543e 72%,#a6f5d0)"></button>
+                <button type="button" data-gradient="linear-gradient(135deg,#d9efff,#3188d8 40%,#123d83 72%,#b6dcff)" title="Sapphire" class="h-8 rounded-lg border border-white/50 shadow-[inset_0_1px_2px_rgba(255,255,255,.8),0_3px_8px_rgba(0,0,0,.45)]" style="background:linear-gradient(135deg,#d9efff,#3188d8 40%,#123d83 72%,#b6dcff)"></button>
+                <button type="button" data-gradient="linear-gradient(135deg,#ffd6dc,#e52b50 40%,#850d32 72%,#ffb2c4)" title="Ruby" class="h-8 rounded-lg border border-white/50 shadow-[inset_0_1px_2px_rgba(255,255,255,.8),0_3px_8px_rgba(0,0,0,.45)]" style="background:linear-gradient(135deg,#ffd6dc,#e52b50 40%,#850d32 72%,#ffb2c4)"></button>
+                <button type="button" data-gradient="linear-gradient(135deg,#f0dcff,#a45de0 40%,#54218c 72%,#e2c1ff)" title="Amethyst" class="h-8 rounded-lg border border-white/50 shadow-[inset_0_1px_2px_rgba(255,255,255,.8),0_3px_8px_rgba(0,0,0,.45)]" style="background:linear-gradient(135deg,#f0dcff,#a45de0 40%,#54218c 72%,#e2c1ff)"></button>
+                <button type="button" data-gradient="linear-gradient(135deg,#fff4d7,#c4a77d 40%,#76604b 72%,#fff0cf)" title="Pearl Champagne" class="h-8 rounded-lg border border-white/50 shadow-[inset_0_1px_2px_rgba(255,255,255,.8),0_3px_8px_rgba(0,0,0,.45)]" style="background:linear-gradient(135deg,#fff4d7,#c4a77d 40%,#76604b 72%,#fff0cf)"></button>
+                <button type="button" data-gradient="linear-gradient(135deg,#ffe3a8,#ff7a36 40%,#c52b52 72%,#ffe0a2)" title="Sunset" class="h-8 rounded-lg border border-white/50 shadow-[inset_0_1px_2px_rgba(255,255,255,.8),0_3px_8px_rgba(0,0,0,.45)]" style="background:linear-gradient(135deg,#ffe3a8,#ff7a36 40%,#c52b52 72%,#ffe0a2)"></button>
+                <button type="button" data-gradient="linear-gradient(135deg,#e2ffff,#4bc7d4 40%,#176c91 72%,#c9fbff)" title="Aqua" class="h-8 rounded-lg border border-white/50 shadow-[inset_0_1px_2px_rgba(255,255,255,.8),0_3px_8px_rgba(0,0,0,.45)]" style="background:linear-gradient(135deg,#e2ffff,#4bc7d4 40%,#176c91 72%,#c9fbff)"></button>
+                <button type="button" data-gradient="linear-gradient(135deg,#f5f5f5,#aeb7c5 40%,#596579 72%,#ffffff)" title="Silver Chrome" class="h-8 rounded-lg border border-white/50 shadow-[inset_0_1px_2px_rgba(255,255,255,.8),0_3px_8px_rgba(0,0,0,.45)]" style="background:linear-gradient(135deg,#f5f5f5,#aeb7c5 40%,#596579 72%,#ffffff)"></button>
+                <button type="button" data-gradient="linear-gradient(135deg,#e4ffb8,#86bd35 40%,#42651b 72%,#d5ffa0)" title="Lime Jewel" class="h-8 rounded-lg border border-white/50 shadow-[inset_0_1px_2px_rgba(255,255,255,.8),0_3px_8px_rgba(0,0,0,.45)]" style="background:linear-gradient(135deg,#e4ffb8,#86bd35 40%,#42651b 72%,#d5ffa0)"></button>
+                <button type="button" data-gradient="linear-gradient(135deg,#ffd8ad,#b87333 40%,#603516 72%,#ffe0b5)" title="Bronze" class="h-8 rounded-lg border border-white/50 shadow-[inset_0_1px_2px_rgba(255,255,255,.8),0_3px_8px_rgba(0,0,0,.45)]" style="background:linear-gradient(135deg,#ffd8ad,#b87333 40%,#603516 72%,#ffe0b5)"></button>
+              </div>
+              <p class="text-[9px] text-white/50">Gradient applies to the selected text only. Use custom colour above for a solid shade.</p>
             </div>
             <div>
               <div class="flex justify-between text-[11px]"><label for="text-size-range">Font size</label><span id="text-size-label" class="text-[#f6e2b3]">Default</span></div>
@@ -1714,7 +1732,9 @@
         document.querySelectorAll(`[data-text-key="${CSS.escape(key)}"]`).forEach((el) => {
           el.style.fontFamily = style.fontFamily && style.fontFamily !== 'default' ? style.fontFamily : '';
           el.style.fontSize = style.fontSize ? `${style.fontSize}px` : '';
-          el.style.color = style.color || ''; el.style.fontWeight = style.fontWeight || '';
+          if (style.gradient) { el.style.backgroundImage = style.gradient; el.style.backgroundClip = 'text'; el.style.webkitBackgroundClip = 'text'; el.style.color = 'transparent'; el.style.webkitTextFillColor = 'transparent'; }
+          else { el.style.backgroundImage = ''; el.style.backgroundClip = ''; el.style.webkitBackgroundClip = ''; el.style.webkitTextFillColor = ''; el.style.color = style.color || ''; }
+          el.style.fontWeight = style.fontWeight || '';
           el.style.textAlign = style.textAlign && style.textAlign !== 'inherit' ? style.textAlign : '';
           el.style.translate = `${Number(style.x) || 0}px ${Number(style.y) || 0}px`;
         });
@@ -1746,9 +1766,13 @@
         document.getElementById('text-size-label').textContent=s.fontSize?`${s.fontSize}px`:'Default'; document.getElementById('text-x-label').textContent=`${s.x}px`; document.getElementById('text-y-label').textContent=`${s.y}px`;
       }
       document.getElementById('text-target-select').addEventListener('change',loadTextStyleControls);
-      ['text-font-family','text-color-picker','text-size-range','text-weight-select','text-align-select','text-x-range','text-y-range'].forEach(id=>document.getElementById(id).addEventListener('input',updateSelectedTextStyle));
+      ['text-font-family','text-weight-select','text-align-select','text-x-range','text-y-range'].forEach(id=>document.getElementById(id).addEventListener('input',updateSelectedTextStyle));
+      document.getElementById('text-color-picker').addEventListener('input',()=>{ const key=document.getElementById('text-target-select').value; const style=state.textStyles[key]||{}; style.gradient=''; state.textStyles[key]=style; updateSelectedTextStyle(); });
       ['text-weight-select','text-align-select'].forEach(id=>document.getElementById(id).addEventListener('change',updateSelectedTextStyle));
-      document.getElementById('text-size-default').addEventListener('change',()=>{document.getElementById('text-size-range').disabled=document.getElementById('text-size-default').checked;updateSelectedTextStyle();});
+      const sizeSlider=document.getElementById('text-size-range'), sizeDefault=document.getElementById('text-size-default');
+      sizeSlider.addEventListener('input',()=>{ sizeDefault.checked=false; sizeSlider.disabled=false; updateSelectedTextStyle(); });
+      sizeDefault.addEventListener('change',()=>{ sizeSlider.disabled=sizeDefault.checked; updateSelectedTextStyle(); });
+      document.getElementById('text-gradient-palette').addEventListener('click',(event)=>{ const swatch=event.target.closest('button[data-gradient]'); if(!swatch)return; const key=document.getElementById('text-target-select').value, style=state.textStyles[key]||{}; style.gradient=swatch.dataset.gradient; state.textStyles[key]=style; applyTextStyle(key); document.querySelectorAll('#text-gradient-palette button').forEach(b=>b.style.outline=b===swatch?'2px solid white':''); showToast('Glossy gradient applied'); });
       document.getElementById('text-style-reset-btn').addEventListener('click',()=>{const k=document.getElementById('text-target-select').value;delete state.textStyles[k];applyTextStyle(k);loadTextStyleControls();showToast('Selected text style reset');});
 
       /* TEMPLATE BUILDER SAVE / LOAD / EXPORT */
