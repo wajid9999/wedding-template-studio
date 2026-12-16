@@ -654,6 +654,7 @@
               >
                 <option value="">— Load Saved Template —</option>
               </select>
+              <button id="delete-template-btn" type="button" class="rounded-full border border-rose-300/50 px-2.5 py-1 text-[11px] text-rose-200">Delete</button>
               <button
                 id="load-template-btn"
                 type="button"
@@ -688,6 +689,51 @@
             </div>
             <div id="studio-events-editor" class="space-y-2.5 max-h-60 overflow-y-auto pr-1"></div>
           </div>
+
+          <!-- Per-element typography and placement -->
+          <section class="space-y-3 border-b border-white/15 pb-4" id="text-design-panel">
+            <div>
+              <p class="text-xs font-cinzel uppercase tracking-wider text-[#f6e2b3]">Individual Text Design</p>
+              <p class="text-[11px] text-white/65 mt-1">Select any name, heading, date or event text and style it independently.</p>
+            </div>
+            <label class="block text-[11px]">Choose text element
+              <select id="text-target-select" class="mt-1 w-full rounded-lg border border-white/25 bg-[#1f1611] px-2 py-2 text-xs text-white">
+                <optgroup label="Couple & Parents">
+                  <option value="bride-en">Bride name (English)</option><option value="groom-en">Groom name (English)</option>
+                  <option value="bride-ur">دلہن کا نام (اردو)</option><option value="groom-ur">دولہا کا نام (اردو)</option>
+                  <option value="bride-father-en">Bride’s father (English)</option><option value="bride-mother-en">Bride’s mother (English)</option>
+                  <option value="groom-father-en">Groom’s father (English)</option><option value="groom-mother-en">Groom’s mother (English)</option>
+                  <option value="bride-father-ur">والدِ دلہن</option><option value="bride-mother-ur">والدۂ دلہن</option>
+                  <option value="groom-father-ur">والدِ دولہا</option><option value="groom-mother-ur">والدۂ دولہا</option>
+                </optgroup>
+                <optgroup label="Invitation details">
+                  <option value="hosts-en">Hosts / Family (English)</option><option value="hosts-ur">میزبان / خاندان</option>
+                  <option value="venue-en">Venue (English)</option><option value="venue-ur">مقام (اردو)</option><option value="event-date-en">Event date (English)</option><option value="event-date-ur">تاریخ تقریب (اردو)</option>
+                  <option value="calendar-title-en">Calendar title (English)</option><option value="calendar-title-ur">کیلنڈر عنوان</option>
+                  <option value="hero-welcome-en">Invitation heading (English)</option><option value="hero-welcome-ur">دعوت کا عنوان (اردو)</option>
+                  <option value="hero-intro-en">Invitation line (English)</option><option value="hero-intro-ur">دعوت کا متن (اردو)</option>
+                </optgroup>
+              </select>
+            </label>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="text-[11px]">Font family<select id="text-font-family" class="mt-1 w-full rounded-lg border border-white/25 bg-[#1f1611] px-2 py-1.5 text-xs text-white"><option value="default">Theme default</option><option value="'Cormorant Garamond', Georgia, serif">Cormorant</option><option value="'Cinzel', serif">Cinzel</option><option value="'Playfair Display', serif">Playfair Display</option><option value="'Great Vibes', cursive">Great Vibes</option><option value="'Noto Nastaliq Urdu', serif">Noto Nastaliq Urdu</option><option value="'Amiri', serif">Amiri</option><option value="Arial, sans-serif">Arial</option></select></label>
+              <label class="text-[11px]">Text colour<input id="text-color-picker" type="color" value="#f6e2b3" class="mt-1 w-full h-8 rounded border border-white/25 bg-black/30" /></label>
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px]"><label for="text-size-range">Font size</label><span id="text-size-label" class="text-[#f6e2b3]">Default</span></div>
+              <input id="text-size-range" type="range" min="8" max="100" value="24" class="w-full accent-amber-400" />
+              <label class="flex items-center gap-2 text-[11px] mt-1"><input id="text-size-default" type="checkbox" checked class="accent-amber-400" /> Use responsive default size</label>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="text-[11px]">Weight<select id="text-weight-select" class="mt-1 w-full rounded-lg border border-white/25 bg-[#1f1611] px-2 py-1.5 text-xs text-white"><option value="normal">Normal</option><option value="600">Semi-bold</option><option value="700">Bold</option></select></label>
+              <label class="text-[11px]">Alignment<select id="text-align-select" class="mt-1 w-full rounded-lg border border-white/25 bg-[#1f1611] px-2 py-1.5 text-xs text-white"><option value="inherit">Default</option><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select></label>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="text-[11px]">Horizontal position (X) <span id="text-x-label">0px</span><input id="text-x-range" type="range" min="-160" max="160" value="0" class="w-full accent-amber-400" /></label>
+              <label class="text-[11px]">Vertical position (Y) <span id="text-y-label">0px</span><input id="text-y-range" type="range" min="-160" max="160" value="0" class="w-full accent-amber-400" /></label>
+            </div>
+            <button id="text-style-reset-btn" type="button" class="rounded-full border border-white/30 px-3 py-1.5 text-[11px] hover:border-[#f6e2b3]">Reset selected text style</button>
+          </section>
 
           <!-- Video Freeze / Seek & Custom Sound Track -->
           <div class="space-y-2.5 border-b border-white/15 pb-4">
@@ -966,6 +1012,20 @@
               />
             </div>
 
+            <div class="rounded-xl border border-[#f6e2b3]/25 bg-black/20 p-2.5 space-y-2">
+              <p class="text-[11px] font-cinzel uppercase tracking-wider text-[#f6e2b3]">Parents’ Names (والدین کے نام)</p>
+              <div class="grid grid-cols-2 gap-2">
+                <input id="edit-bride-father" type="text" value="" placeholder="Bride’s Father (EN)" class="w-full rounded-lg border border-white/25 bg-black/30 px-2 py-1 text-xs text-white" />
+                <input id="edit-bride-mother" type="text" value="" placeholder="Bride’s Mother (EN)" class="w-full rounded-lg border border-white/25 bg-black/30 px-2 py-1 text-xs text-white" />
+                <input id="edit-groom-father" type="text" value="" placeholder="Groom’s Father (EN)" class="w-full rounded-lg border border-white/25 bg-black/30 px-2 py-1 text-xs text-white" />
+                <input id="edit-groom-mother" type="text" value="" placeholder="Groom’s Mother (EN)" class="w-full rounded-lg border border-white/25 bg-black/30 px-2 py-1 text-xs text-white" />
+                <input id="edit-bride-father-ur" type="text" dir="rtl" value="" placeholder="والدِ دلہن" class="w-full rounded-lg border border-white/25 bg-black/30 px-2 py-1 text-xs text-white font-urdu" />
+                <input id="edit-bride-mother-ur" type="text" dir="rtl" value="" placeholder="والدۂ دلہن" class="w-full rounded-lg border border-white/25 bg-black/30 px-2 py-1 text-xs text-white font-urdu" />
+                <input id="edit-groom-father-ur" type="text" dir="rtl" value="" placeholder="والدِ دولہا" class="w-full rounded-lg border border-white/25 bg-black/30 px-2 py-1 text-xs text-white font-urdu" />
+                <input id="edit-groom-mother-ur" type="text" dir="rtl" value="" placeholder="والدۂ دولہا" class="w-full rounded-lg border border-white/25 bg-black/30 px-2 py-1 text-xs text-white font-urdu" />
+              </div>
+              <p class="text-[10px] text-white/60">Each parent’s name has separate font, size, colour and position settings below.</p>
+            </div>
             <div>
               <label for="edit-venue-en" class="block text-[11px] font-cinzel uppercase mb-0.5">Venue (EN)</label>
               <input id="edit-venue-en" type="text" value="The Royal Marquee, Clifton, Karachi" class="w-full rounded-lg border border-white/25 bg-black/30 px-2.5 py-1 text-sm text-white" />
@@ -1014,35 +1074,35 @@
           class="min-h-screen w-full flex flex-col items-center justify-center text-center px-4 pt-32 pb-14"
         >
           <p class="curtain-reveal-item text-float-shadow font-cinzel text-[11px] tracking-[0.28em] uppercase mb-2">
-            <span class="lang-en">Together With Their Families</span>
-            <span class="lang-ur font-urdu text-base">اہلِ خانہ کی جانب سے پرخلوص دعوت</span>
+            <span class="lang-en" data-text-key="hero-welcome-en">Together With Their Families</span>
+            <span class="lang-ur font-urdu text-base" data-text-key="hero-welcome-ur">اہلِ خانہ کی جانب سے پرخلوص دعوت</span>
           </p>
 
           <div class="curtain-reveal-item ornament-line w-32 my-2"></div>
 
           <h1 class="curtain-reveal-item text-float-shadow font-cinzel text-4xl sm:text-5xl font-semibold tracking-[0.06em] leading-tight">
             <span class="lang-en">
-              <span id="display-bride-en">Zainab</span>
+              <span id="display-bride-en" data-text-key="bride-en">Zainab</span>
               <span class="text-gold-shimmer italic font-normal mx-1.5">&amp;</span>
-              <span id="display-groom-en">Hamza</span>
+              <span id="display-groom-en" data-text-key="groom-en">Hamza</span>
             </span>
             <span class="lang-ur font-urdu text-4xl sm:text-5xl font-bold leading-relaxed">
-              <span id="display-bride-ur">زینب</span>
+              <span id="display-bride-ur" data-text-key="bride-ur">زینب</span>
               <span class="text-gold-shimmer mx-2">و</span>
-              <span id="display-groom-ur">حمزہ</span>
+              <span id="display-groom-ur" data-text-key="groom-ur">حمزہ</span>
             </span>
           </h1>
 
           <p class="curtain-reveal-item text-gold-shimmer font-serif-luxury italic text-base sm:text-lg mt-1.5 max-w-[92%]">
-            <span class="lang-en">Request the honor of your presence at their wedding celebrations</span>
-            <span class="lang-ur font-urdu text-lg not-italic">کی مسرت بھری تقریبات میں آپ کی شرکت باعثِ شرف ہوگی</span>
+            <span class="lang-en" data-text-key="hero-intro-en">Request the honor of your presence at their wedding celebrations</span>
+            <span class="lang-ur font-urdu text-lg not-italic" data-text-key="hero-intro-ur">کی مسرت بھری تقریبات میں آپ کی شرکت باعثِ شرف ہوگی</span>
           </p>
 
           <div class="curtain-reveal-item ornament-line w-44 my-3.5"></div>
 
           <div class="curtain-reveal-item text-float-shadow font-cinzel text-xs sm:text-sm tracking-[0.16em] uppercase px-2">
-            <span class="lang-en">Dec 18 – 20, 2026 &bull; <span id="display-venue-en">The Royal Marquee, Clifton, Karachi</span></span>
-            <span class="lang-ur font-urdu text-base">۱۸ تا ۲۰ دسمبر ۲۰۲۶ء &bull; <span id="display-venue-ur">دی رائل مارکی، کلفٹن، کراچی</span></span>
+            <span class="lang-en"><span id="display-event-date-en" data-text-key="event-date-en">Dec 18 – 20, 2026</span> &bull; <span id="display-venue-en" data-text-key="venue-en">The Royal Marquee, Clifton, Karachi</span></span>
+            <span class="lang-ur font-urdu text-base"><span id="display-event-date-ur" data-text-key="event-date-ur">۱۸ تا ۲۰ دسمبر ۲۰۲۶ء</span> &bull; <span id="display-venue-ur" data-text-key="venue-ur">دی رائل مارکی، کلفٹن، کراچی</span></span>
           </div>
 
           <!-- SLOT: HERO CALENDAR REEL MOUNT -->
@@ -1059,8 +1119,8 @@
                 <div class="flex items-center justify-between text-[10px] uppercase tracking-wider mb-1 px-1">
                   <span id="cal-drag-handle" class="cursor-move opacity-75 hover:opacity-100" title="Drag to reposition calendar">✥ Move</span>
                   <span class="text-gold-shimmer font-cinzel font-semibold">
-                    <span class="lang-en" id="display-cal-title-en">Save The Date • Dec 2026</span>
-                    <span class="lang-ur font-urdu text-xs" id="display-cal-title-ur">تاریخ محفوظ کریں • دسمبر ۲۰۲۶ء</span>
+                    <span class="lang-en" id="display-cal-title-en" data-text-key="calendar-title-en">Save The Date • Dec 2026</span>
+                    <span class="lang-ur font-urdu text-xs" id="display-cal-title-ur" data-text-key="calendar-title-ur">تاریخ محفوظ کریں • دسمبر ۲۰۲۶ء</span>
                   </span>
                   <button id="quick-reveal-cal-btn" type="button" class="opacity-75 hover:opacity-100 underline cursor-pointer text-[9px]">Reveal</button>
                 </div>
@@ -1069,39 +1129,7 @@
                   <div class="grid grid-cols-7 gap-0.5 text-center text-[9px] font-cinzel uppercase opacity-80 mb-1 text-float-shadow">
                     <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
                   </div>
-                  <div class="grid grid-cols-7 gap-0.5 place-items-center font-cinzel text-float-shadow">
-                    <span class="cal-day-cell opacity-35">30</span>
-                    <span class="cal-day-cell">1</span>
-                    <span class="cal-day-cell">2</span>
-                    <span class="cal-day-cell">3</span>
-                    <span class="cal-day-cell">4</span>
-                    <span class="cal-day-cell">5</span>
-                    <span class="cal-day-cell">6</span>
-
-                    <span class="cal-day-cell">7</span>
-                    <span class="cal-day-cell">8</span>
-                    <span class="cal-day-cell">9</span>
-                    <span class="cal-day-cell">10</span>
-                    <span class="cal-day-cell">11</span>
-                    <span class="cal-day-cell">12</span>
-                    <span class="cal-day-cell">13</span>
-
-                    <span class="cal-day-cell">14</span>
-                    <span class="cal-day-cell">15</span>
-                    <span class="cal-day-cell">16</span>
-                    <span class="cal-day-cell">17</span>
-                    <span class="cal-day-cell highlight-date" title="Mayun & Mehndi">18</span>
-                    <span class="cal-day-cell highlight-date" title="Nikah & Baraat">19</span>
-                    <span class="cal-day-cell highlight-date" title="Walima">20</span>
-
-                    <span class="cal-day-cell">21</span>
-                    <span class="cal-day-cell">22</span>
-                    <span class="cal-day-cell">23</span>
-                    <span class="cal-day-cell">24</span>
-                    <span class="cal-day-cell">25</span>
-                    <span class="cal-day-cell">26</span>
-                    <span class="cal-day-cell">27</span>
-                  </div>
+                  <div id="calendar-days-grid" class="grid grid-cols-7 gap-0.5 place-items-center font-cinzel text-float-shadow"></div>
                   <p class="mt-1.5 text-center text-[10px] text-gold-shimmer font-serif-luxury italic">
                     <span class="lang-en" id="cal-couple-caption-en">Zainab &amp; Hamza • 18, 19 &amp; 20 Dec</span>
                     <span class="lang-ur font-urdu text-xs not-italic" id="cal-couple-caption-ur">زینب اور حمزہ • ۱۸، ۱۹ اور ۲۰ دسمبر</span>
@@ -1167,8 +1195,8 @@
           <div class="curtain-reveal-item ornament-line w-36 my-4"></div>
 
           <p class="curtain-reveal-item text-float-shadow font-serif-luxury text-lg sm:text-xl">
-            <span class="lang-en"><span id="footer-venue-en">The Royal Marquee, Clifton, Karachi</span></span>
-            <span class="lang-ur font-urdu text-xl"><span id="footer-venue-ur">دی رائل مارکی، کلفٹن، کراچی</span></span>
+            <span class="lang-en"><span id="footer-venue-en" data-text-key="venue-en">The Royal Marquee, Clifton, Karachi</span></span>
+            <span class="lang-ur font-urdu text-xl"><span id="footer-venue-ur" data-text-key="venue-ur">دی رائل مارکی، کلفٹن، کراچی</span></span>
           </p>
 
           <p class="curtain-reveal-item text-gold-shimmer font-serif-luxury italic text-base mt-2 max-w-xs">
@@ -1219,9 +1247,13 @@
             id="hosts-display-line"
             class="curtain-reveal-item text-float-shadow font-serif-luxury text-sm sm:text-base mt-7 max-w-xs"
           >
-            <span class="lang-en" id="display-hosts-en">Hosted by Tariq Mehmood, Farhana Tariq &amp; Family</span>
-            <span class="lang-ur font-urdu text-base" id="display-hosts-ur">میزبان: طارق محمود، فرحانہ طارق و اہلِ خانہ</span>
+            <span class="lang-en" id="display-hosts-en" data-text-key="hosts-en">Hosted by Tariq Mehmood, Farhana Tariq &amp; Family</span>
+            <span class="lang-ur font-urdu text-base" id="display-hosts-ur" data-text-key="hosts-ur">میزبان: طارق محمود، فرحانہ طارق و اہلِ خانہ</span>
           </p>
+          <div id="parents-display-line" class="hidden curtain-reveal-item mt-3 space-y-1 text-xs sm:text-sm max-w-sm">
+            <p class="lang-en" id="parents-en-line"><span data-text-key="bride-father-en" id="display-bride-father-en">Bride’s Father</span> &amp; <span data-text-key="bride-mother-en" id="display-bride-mother-en">Bride’s Mother</span> <span class="opacity-60">|</span> <span data-text-key="groom-father-en" id="display-groom-father-en">Groom’s Father</span> &amp; <span data-text-key="groom-mother-en" id="display-groom-mother-en">Groom’s Mother</span></p>
+            <p class="lang-ur font-urdu text-sm" id="parents-ur-line" dir="rtl"><span data-text-key="bride-father-ur" id="display-bride-father-ur">والدِ دلہن</span> و <span data-text-key="bride-mother-ur" id="display-bride-mother-ur">والدۂ دلہن</span> <span class="opacity-60"> | </span><span data-text-key="groom-father-ur" id="display-groom-father-ur">والدِ دولہا</span> و <span data-text-key="groom-mother-ur" id="display-groom-mother-ur">والدۂ دولہا</span></p>
+          </div>
 
           <!-- Final Line of Invitation -->
           <p class="curtain-reveal-item text-gold-shimmer font-cinzel text-[10px] tracking-[0.22em] uppercase mt-2 opacity-85">
@@ -1325,7 +1357,10 @@
         mediaMode: 'video',
         uploadedMediaUrl: null,
         uploadedAudioUrl: null,
-        events: JSON.parse(JSON.stringify(defaultEvents))
+        uploadedMediaFile: null,
+        uploadedAudioFile: null,
+        events: JSON.parse(JSON.stringify(defaultEvents)),
+        textStyles: {}
       };
 
       const themes = {
@@ -1416,21 +1451,21 @@
           section.className = 'min-h-[85vh] w-full flex flex-col items-center justify-center text-center px-5 py-16';
           section.innerHTML = `
             <p class="curtain-reveal-item text-gold-shimmer font-cinzel text-[11px] tracking-[0.28em] uppercase mb-1.5">
-              <span class="lang-en">${escapeHtml(ev.tagEn)}</span>
-              <span class="lang-ur font-urdu text-base">${escapeHtml(ev.tagUr)}</span>
+              <span class="lang-en" data-text-key="event-${escapeHtml(ev.id)}-tag-en">${escapeHtml(ev.tagEn)}</span>
+              <span class="lang-ur font-urdu text-base" data-text-key="event-${escapeHtml(ev.id)}-tag-ur">${escapeHtml(ev.tagUr)}</span>
             </p>
             <h2 class="curtain-reveal-item text-float-shadow font-cinzel text-3xl sm:text-5xl font-semibold tracking-[0.14em] uppercase">
-              <span class="lang-en">${escapeHtml(ev.titleEn)}</span>
-              <span class="lang-ur font-urdu text-4xl font-bold">${escapeHtml(ev.titleUr)}</span>
+              <span class="lang-en" data-text-key="event-${escapeHtml(ev.id)}-title-en">${escapeHtml(ev.titleEn)}</span>
+              <span class="lang-ur font-urdu text-4xl font-bold" data-text-key="event-${escapeHtml(ev.id)}-title-ur">${escapeHtml(ev.titleUr)}</span>
             </h2>
             <div class="curtain-reveal-item ornament-line w-32 my-3.5"></div>
             <p class="curtain-reveal-item text-float-shadow font-serif-luxury text-lg sm:text-xl">
-              <span class="lang-en">${escapeHtml(ev.dateEn)}</span>
-              <span class="lang-ur font-urdu text-xl">${escapeHtml(ev.dateUr)}</span>
+              <span class="lang-en" data-text-key="event-${escapeHtml(ev.id)}-date-en">${escapeHtml(ev.dateEn)}</span>
+              <span class="lang-ur font-urdu text-xl" data-text-key="event-${escapeHtml(ev.id)}-date-ur">${escapeHtml(ev.dateUr)}</span>
             </p>
             <p class="curtain-reveal-item text-gold-shimmer font-serif-luxury italic text-base sm:text-lg mt-2 max-w-xs">
-              <span class="lang-en">${escapeHtml(ev.descEn)}</span>
-              <span class="lang-ur font-urdu text-lg not-italic">${escapeHtml(ev.descUr)}</span>
+              <span class="lang-en" data-text-key="event-${escapeHtml(ev.id)}-desc-en">${escapeHtml(ev.descEn)}</span>
+              <span class="lang-ur font-urdu text-lg not-italic" data-text-key="event-${escapeHtml(ev.id)}-desc-ur">${escapeHtml(ev.descUr)}</span>
             </p>
           `;
           container.appendChild(section);
@@ -1453,6 +1488,7 @@
           <span class="lang-en font-cinzel text-[10px] tracking-[0.14em] uppercase">RSVP</span>
         `;
         menu.appendChild(rsvpLink);
+        updateCalendarFromEvents(); applyAllTextStyles(); refreshTextTargetOptions();
       }
 
       function renderStudioEventsEditor() {
@@ -1473,12 +1509,16 @@
               <input type="text" dir="rtl" data-ev-idx="${idx}" data-field="titleUr" value="${escapeHtml(ev.titleUr)}" placeholder="عنوان (اردو)" class="rounded border border-white/20 bg-black/40 px-2 py-1 text-xs text-white font-urdu" />
               <input type="text" data-ev-idx="${idx}" data-field="dateEn" value="${escapeHtml(ev.dateEn)}" placeholder="Date & Time (EN)" class="rounded border border-white/20 bg-black/40 px-2 py-1 text-xs text-white" />
               <input type="text" dir="rtl" data-ev-idx="${idx}" data-field="dateUr" value="${escapeHtml(ev.dateUr)}" placeholder="تاریخ و وقت (اردو)" class="rounded border border-white/20 bg-black/40 px-2 py-1 text-xs text-white font-urdu" />
+              <input type="text" data-ev-idx="${idx}" data-field="tagEn" value="${escapeHtml(ev.tagEn)}" placeholder="Small heading (EN)" class="rounded border border-white/20 bg-black/40 px-2 py-1 text-xs text-white" />
+              <input type="text" dir="rtl" data-ev-idx="${idx}" data-field="tagUr" value="${escapeHtml(ev.tagUr)}" placeholder="چھوٹا عنوان (اردو)" class="rounded border border-white/20 bg-black/40 px-2 py-1 text-xs text-white font-urdu" />
+              <textarea data-ev-idx="${idx}" data-field="descEn" placeholder="Description (EN)" class="col-span-2 rounded border border-white/20 bg-black/40 px-2 py-1 text-xs text-white">${escapeHtml(ev.descEn)}</textarea>
+              <textarea data-ev-idx="${idx}" data-field="descUr" dir="rtl" placeholder="تفصیل (اردو)" class="col-span-2 rounded border border-white/20 bg-black/40 px-2 py-1 text-xs text-white font-urdu">${escapeHtml(ev.descUr)}</textarea>
             </div>
           `;
           wrap.appendChild(card);
         });
 
-        wrap.querySelectorAll('input[data-ev-idx]').forEach((inp) => {
+        wrap.querySelectorAll('[data-ev-idx]').forEach((inp) => {
           inp.addEventListener('input', (e) => {
             const i = parseInt(e.target.dataset.evIdx, 10);
             const f = e.target.dataset.field;
@@ -1593,6 +1633,33 @@
         applyCalendarPlacementAndStyle();
       }
 
+      function updateCalendarFromEvents() {
+        const parsed=state.events.map(ev=>{const raw=String(ev.dateEn||'');const match=raw.match(/(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+\d{1,2},?\s+\d{4}/i);return {ev,date:new Date(match?match[0]:raw)};}).filter(x=>!Number.isNaN(x.date.getTime()));
+        if(!parsed.length) return;
+        parsed.sort((a,b)=>a.date-b.date); const first=parsed[0].date;
+        const year=first.getFullYear(), month=first.getMonth();
+        const firstDay=new Date(year,month,1); const offset=(firstDay.getDay()+6)%7;
+        const grid=document.getElementById('calendar-days-grid'); if(!grid) return; grid.innerHTML='';
+        const dayMap={}; parsed.forEach(({ev,date})=>{if(date.getFullYear()===year&&date.getMonth()===month){const d=date.getDate();(dayMap[d] ||= []).push(ev.titleEn||ev.titleUr||'Wedding event');}});
+        const startDate=new Date(year,month,1-offset);
+        for(let i=0;i<42;i++){const d=new Date(startDate);d.setDate(startDate.getDate()+i);const cell=document.createElement('span');cell.className='cal-day-cell';cell.textContent=d.getDate();
+          if(d.getMonth()!==month) cell.classList.add('opacity-35');
+          const names=dayMap[d.getDate()]; if(d.getMonth()===month&&names){cell.classList.add('highlight-date');cell.title=names.join(' / ');} grid.appendChild(cell);}
+        const monthName=first.toLocaleDateString('en-US',{month:'short'}); const unique=[...new Set(parsed.map(x=>x.date.getDate()))].sort((a,b)=>a-b);
+        const autoTitle=`Save The Date • ${first.toLocaleDateString('en-US',{month:'short'})} ${year}`;
+        if(document.getElementById('edit-cal-title-en').value==='Save The Date • Dec 2026'){document.getElementById('edit-cal-title-en').value=autoTitle;document.getElementById('display-cal-title-en').textContent=autoTitle;}
+        const autoTitleUr=`تاریخ محفوظ کریں • ${['جنوری','فروری','مارچ','اپریل','مئی','جون','جولائی','اگست','ستمبر','اکتوبر','نومبر','دسمبر'][month]} ${year}ء`;
+        if(document.getElementById('edit-cal-title-ur').value==='تاریخ محفوظ کریں • دسمبر ۲۰۲۶ء'){document.getElementById('edit-cal-title-ur').value=autoTitleUr;document.getElementById('display-cal-title-ur').textContent=autoTitleUr;}
+        const dateLabel=unique.length===1?`${monthName} ${unique[0]}, ${year}`:unique.length===2?`${monthName} ${unique[0]}–${unique[1]}, ${year}`:`${monthName} ${unique[0]}–${unique[unique.length-1]}, ${year}`;
+        const urMonths=['جنوری','فروری','مارچ','اپریل','مئی','جون','جولائی','اگست','ستمبر','اکتوبر','نومبر','دسمبر'];
+        const urNums=n=>String(n).replace(/[0-9]/g,c=>'۰۱۲۳۴۵۶۷۸۹'[Number(c)]);
+        document.getElementById('display-event-date-en').textContent=dateLabel;
+        document.getElementById('display-event-date-ur').textContent=`${urNums(unique[0])}${unique.length>1?' تا '+urNums(unique[unique.length-1]):''} ${urMonths[month]} ${urNums(year)}ء`;
+        const bride=document.getElementById('edit-bride-ur').value.trim()||'دلہن', groom=document.getElementById('edit-groom-ur').value.trim()||'دولہا';
+        document.getElementById('cal-couple-caption-en').textContent=`${document.getElementById('edit-bride-en').value} & ${document.getElementById('edit-groom-en').value} • ${unique.join(', ')} ${monthName}`;
+        document.getElementById('cal-couple-caption-ur').textContent=`${bride} اور ${groom} • ${unique.map(urNums).join('، ')} ${urMonths[month]}`;
+      }
+
       function applyTextAndLinks() {
         const brideEn = document.getElementById('edit-bride-en').value.trim() || 'Zainab';
         const groomEn = document.getElementById('edit-groom-en').value.trim() || 'Hamza';
@@ -1616,6 +1683,14 @@
         document.getElementById('display-groom-ur').textContent = groomUr;
         document.getElementById('display-hosts-en').textContent = hostsEn;
         document.getElementById('display-hosts-ur').textContent = hostsUr;
+        ['bride-father','bride-mother','groom-father','groom-mother'].forEach((key) => {
+          const en = document.getElementById(`edit-${key}`), ur = document.getElementById(`edit-${key}-ur`);
+          document.getElementById(`display-${key}-en`).textContent = en.value.trim();
+          document.getElementById(`display-${key}-ur`).textContent = ur.value.trim();
+        });
+        const parentKeys=['bride-father','bride-mother','groom-father','groom-mother'];
+        const hasParentName=parentKeys.some(k=>document.getElementById(`edit-${k}`).value.trim()||document.getElementById(`edit-${k}-ur`).value.trim());
+        document.getElementById('parents-display-line').classList.toggle('hidden',!hasParentName);
         document.getElementById('display-venue-en').textContent = venueEn;
         document.getElementById('display-venue-ur').textContent = venueUr;
         document.getElementById('footer-venue-en').textContent = venueEn;
@@ -1623,8 +1698,7 @@
 
         document.getElementById('display-cal-title-en').textContent = calTitleEn;
         document.getElementById('display-cal-title-ur').textContent = calTitleUr;
-        document.getElementById('cal-couple-caption-en').textContent = `${brideEn} & ${groomEn} • 18, 19 & 20 Dec`;
-        document.getElementById('cal-couple-caption-ur').textContent = `${brideUr} اور ${groomUr} • ۱۸، ۱۹ اور ۲۰ دسمبر`;
+        updateCalendarFromEvents();
 
         const waMsg = encodeURIComponent(`Assalamu Alaikum, regarding ${brideEn} & ${groomEn} wedding invitation.`);
         const waHref = `https://wa.me/${state.whatsappNumber}?text=${waMsg}`;
@@ -1634,6 +1708,48 @@
         document.getElementById('hero-whatsapp-link').href = waHref;
         document.getElementById('footer-whatsapp-link').href = waHref;
       }
+
+      function applyTextStyle(key) {
+        const style = state.textStyles[key] || {};
+        document.querySelectorAll(`[data-text-key="${CSS.escape(key)}"]`).forEach((el) => {
+          el.style.fontFamily = style.fontFamily && style.fontFamily !== 'default' ? style.fontFamily : '';
+          el.style.fontSize = style.fontSize ? `${style.fontSize}px` : '';
+          el.style.color = style.color || ''; el.style.fontWeight = style.fontWeight || '';
+          el.style.textAlign = style.textAlign && style.textAlign !== 'inherit' ? style.textAlign : '';
+          el.style.translate = `${Number(style.x) || 0}px ${Number(style.y) || 0}px`;
+        });
+      }
+      function applyAllTextStyles() {
+        Object.keys(state.textStyles || {}).forEach(applyTextStyle);
+        document.querySelectorAll('[data-text-key]').forEach((el) => { if (!state.textStyles[el.dataset.textKey]) el.style.translate = '0px 0px'; });
+      }
+      function refreshTextTargetOptions() {
+        const select = document.getElementById('text-target-select'), keep = select.value;
+        select.querySelectorAll('optgroup[data-dynamic="events"]').forEach(g => g.remove());
+        const group = document.createElement('optgroup'); group.label = 'Event text (per event)'; group.dataset.dynamic = 'events';
+        state.events.forEach((ev,i) => [['tag-en','Small heading EN'],['tag-ur','چھوٹا عنوان اردو'],['title-en','Event title EN'],['title-ur','عنوان اردو'],['date-en','Date EN'],['date-ur','تاریخ اردو'],['desc-en','Description EN'],['desc-ur','تفصیل اردو']].forEach(([s,l]) => { const o=document.createElement('option'); o.value=`event-${ev.id}-${s}`; o.textContent=`#${i+1} ${ev.titleEn} — ${l}`; group.appendChild(o); }));
+        select.appendChild(group); if ([...select.options].some(o=>o.value===keep)) select.value=keep;
+      }
+      function loadTextStyleControls() {
+        const s=state.textStyles[document.getElementById('text-target-select').value] || {};
+        document.getElementById('text-font-family').value=s.fontFamily||'default'; document.getElementById('text-color-picker').value=s.color||'#f6e2b3';
+        document.getElementById('text-size-default').checked=!s.fontSize; document.getElementById('text-size-range').value=s.fontSize||24; document.getElementById('text-size-range').disabled=!s.fontSize;
+        document.getElementById('text-size-label').textContent=s.fontSize?`${s.fontSize}px`:'Default'; document.getElementById('text-weight-select').value=s.fontWeight||'normal'; document.getElementById('text-align-select').value=s.textAlign||'inherit';
+        document.getElementById('text-x-range').value=s.x||0; document.getElementById('text-y-range').value=s.y||0; document.getElementById('text-x-label').textContent=`${s.x||0}px`; document.getElementById('text-y-label').textContent=`${s.y||0}px`;
+      }
+      function updateSelectedTextStyle() {
+        const key=document.getElementById('text-target-select').value, s=state.textStyles[key]||{};
+        s.fontFamily=document.getElementById('text-font-family').value; s.color=document.getElementById('text-color-picker').value;
+        s.fontSize=document.getElementById('text-size-default').checked?null:Number(document.getElementById('text-size-range').value);
+        s.fontWeight=document.getElementById('text-weight-select').value; s.textAlign=document.getElementById('text-align-select').value;
+        s.x=Number(document.getElementById('text-x-range').value); s.y=Number(document.getElementById('text-y-range').value); state.textStyles[key]=s; applyTextStyle(key);
+        document.getElementById('text-size-label').textContent=s.fontSize?`${s.fontSize}px`:'Default'; document.getElementById('text-x-label').textContent=`${s.x}px`; document.getElementById('text-y-label').textContent=`${s.y}px`;
+      }
+      document.getElementById('text-target-select').addEventListener('change',loadTextStyleControls);
+      ['text-font-family','text-color-picker','text-size-range','text-weight-select','text-align-select','text-x-range','text-y-range'].forEach(id=>document.getElementById(id).addEventListener('input',updateSelectedTextStyle));
+      ['text-weight-select','text-align-select'].forEach(id=>document.getElementById(id).addEventListener('change',updateSelectedTextStyle));
+      document.getElementById('text-size-default').addEventListener('change',()=>{document.getElementById('text-size-range').disabled=document.getElementById('text-size-default').checked;updateSelectedTextStyle();});
+      document.getElementById('text-style-reset-btn').addEventListener('click',()=>{const k=document.getElementById('text-target-select').value;delete state.textStyles[k];applyTextStyle(k);loadTextStyleControls();showToast('Selected text style reset');});
 
       /* TEMPLATE BUILDER SAVE / LOAD / EXPORT */
       function collectTemplateConfig() {
@@ -1664,13 +1780,19 @@
           groomUr: document.getElementById('edit-groom-ur').value,
           hostsEn: document.getElementById('edit-hosts-en').value,
           hostsUr: document.getElementById('edit-hosts-ur').value,
+          brideFather: document.getElementById('edit-bride-father').value, brideMother: document.getElementById('edit-bride-mother').value,
+          groomFather: document.getElementById('edit-groom-father').value, groomMother: document.getElementById('edit-groom-mother').value,
+          brideFatherUr: document.getElementById('edit-bride-father-ur').value, brideMotherUr: document.getElementById('edit-bride-mother-ur').value,
+          groomFatherUr: document.getElementById('edit-groom-father-ur').value, groomMotherUr: document.getElementById('edit-groom-mother-ur').value,
+          textStyles: JSON.parse(JSON.stringify(state.textStyles || {})),
           venueEn: document.getElementById('edit-venue-en').value,
           venueUr: document.getElementById('edit-venue-ur').value,
           calTitleEn: document.getElementById('edit-cal-title-en').value,
           calTitleUr: document.getElementById('edit-cal-title-ur').value,
           mapUrl: document.getElementById('edit-map-url').value,
           whatsappNumber: document.getElementById('edit-whatsapp-number').value,
-          events: JSON.parse(JSON.stringify(state.events))
+          events: JSON.parse(JSON.stringify(state.events)),
+          textStyles: JSON.parse(JSON.stringify(state.textStyles || {}))
         };
       }
 
@@ -1708,6 +1830,15 @@
         document.getElementById('edit-groom-ur').value = cfg.groomUr || 'حمزہ';
         document.getElementById('edit-hosts-en').value = cfg.hostsEn || 'Hosted by Tariq Mehmood, Farhana Tariq & Family';
         document.getElementById('edit-hosts-ur').value = cfg.hostsUr || 'میزبان: طارق محمود، فرحانہ طارق و اہلِ خانہ';
+        document.getElementById('edit-bride-father').value = cfg.brideFather || '';
+        document.getElementById('edit-bride-mother').value = cfg.brideMother || '';
+        document.getElementById('edit-groom-father').value = cfg.groomFather || '';
+        document.getElementById('edit-groom-mother').value = cfg.groomMother || '';
+        document.getElementById('edit-bride-father-ur').value = cfg.brideFatherUr || '';
+        document.getElementById('edit-bride-mother-ur').value = cfg.brideMotherUr || '';
+        document.getElementById('edit-groom-father-ur').value = cfg.groomFatherUr || '';
+        document.getElementById('edit-groom-mother-ur').value = cfg.groomMotherUr || '';
+        state.textStyles = cfg.textStyles && typeof cfg.textStyles === 'object' ? JSON.parse(JSON.stringify(cfg.textStyles)) : {};
         document.getElementById('edit-venue-en').value = cfg.venueEn || 'The Royal Marquee, Clifton, Karachi';
         document.getElementById('edit-venue-ur').value = cfg.venueUr || 'دی رائل مارکی، کلفٹن، کراچی';
         document.getElementById('edit-cal-title-en').value = cfg.calTitleEn || 'Save The Date • Dec 2026';
@@ -1744,6 +1875,7 @@
         applyTheme(state.theme, state.customColor);
         applyFontsAndFeatures();
         applyTextAndLinks();
+        refreshTextTargetOptions(); loadTextStyleControls(); applyAllTextStyles();
       }
 
       function refreshSavedTemplatesDropdown() {
@@ -1794,19 +1926,37 @@
         }
       });
 
-      document.getElementById('export-template-html-btn').addEventListener('click', () => {
-        const tplName = (document.getElementById('template-name-input').value || 'wedding-template-9x16').trim();
-        const safeSlug = tplName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'wedding-template-9x16';
-        const snapshot = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-        const blob = new Blob([snapshot], { type: 'text/html;charset=utf-8' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = `${safeSlug}.html`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-        showToast(`Exported ${safeSlug}.html`);
+      document.getElementById('delete-template-btn').addEventListener('click', () => {
+        const name = document.getElementById('saved-templates-select').value;
+        if (!name) { showToast('Select a saved template to delete'); return; }
+        try { const map=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}'); if (!Object.prototype.hasOwnProperty.call(map,name)) return;
+          delete map[name]; localStorage.setItem(STORAGE_KEY,JSON.stringify(map)); refreshSavedTemplatesDropdown();
+          document.getElementById('template-name-input').value=''; showToast(`Deleted ${name}`);
+        } catch { showToast('Could not delete template'); }
+      });
+
+      async function fileToDataUrl(file) {
+        if (!file) return null;
+        return await new Promise((resolve,reject)=>{ const reader=new FileReader(); reader.onload=()=>resolve(reader.result); reader.onerror=()=>reject(reader.error); reader.readAsDataURL(file); });
+      }
+      async function createPortableHtml() {
+        const cfg=collectTemplateConfig();
+        const media={mode:state.mediaMode,video:state.mediaMode==='video'?await fileToDataUrl(state.uploadedMediaFile):null,photo:state.mediaMode==='photo'?await fileToDataUrl(state.uploadedMediaFile):null,audio:await fileToDataUrl(state.uploadedAudioFile)};
+        let snapshot='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+        const payload=`<script>window.__EXPORTED_TEMPLATE_CONFIG__=${JSON.stringify(cfg).replace(/</g,String.fromCharCode(92)+'u003c')};window.__EXPORTED_MEDIA__=${JSON.stringify(media).replace(/</g,String.fromCharCode(92)+'u003c')};<\/script>\n`;
+        const needle='  <script>\n    (function () {';
+        if (!snapshot.includes(needle)) throw new Error('Could not prepare portable HTML');
+        return snapshot.replace(needle,payload+needle);
+      }
+
+      document.getElementById('export-template-html-btn').addEventListener('click', async () => {
+        try {
+          const tplName=(document.getElementById('template-name-input').value||'wedding-template-9x16').trim();
+          const safeSlug=tplName.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'wedding-template-9x16';
+          const snapshot=await createPortableHtml(); const blob=new Blob([snapshot],{type:'text/html;charset=utf-8'});
+          const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`${safeSlug}.html`; document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(()=>URL.revokeObjectURL(a.href),3000); showToast('Portable HTML exported with current settings and selected media');
+        } catch(err) { console.error(err); showToast('HTML export failed — check media size and try again'); }
       });
 
       /* SCRATCH CANVAS */
@@ -2045,6 +2195,13 @@
       videoEl.addEventListener('play', syncPlayPauseButtons);
       videoEl.addEventListener('pause', syncPlayPauseButtons);
 
+      videoEl.addEventListener('error', () => {
+        if (!state.uploadedMediaFile && !(window.__EXPORTED_MEDIA__ && window.__EXPORTED_MEDIA__.video)) {
+          videoEl.classList.add('hidden');
+          wrapperEl.style.background = 'linear-gradient(145deg, #24140d 0%, #6b3e19 48%, #160d09 100%)';
+        }
+      });
+
       videoEl.addEventListener('loadedmetadata', () => {
         if (Number.isFinite(videoEl.duration) && videoEl.duration > 0) {
           seekRange.max = videoEl.duration.toFixed(1);
@@ -2069,7 +2226,7 @@
         if (!file) return;
         if (state.uploadedMediaUrl) URL.revokeObjectURL(state.uploadedMediaUrl);
         const url = URL.createObjectURL(file);
-        state.uploadedMediaUrl = url;
+        state.uploadedMediaUrl = url; state.uploadedMediaFile = file;
         state.mediaMode = 'video';
 
         wrapperEl.classList.remove('media-mode-photo');
@@ -2088,7 +2245,7 @@
         if (!file) return;
         if (state.uploadedMediaUrl) URL.revokeObjectURL(state.uploadedMediaUrl);
         const url = URL.createObjectURL(file);
-        state.uploadedMediaUrl = url;
+        state.uploadedMediaUrl = url; state.uploadedMediaFile = file;
         state.mediaMode = 'photo';
 
         wrapperEl.classList.remove('media-mode-video');
@@ -2106,7 +2263,7 @@
         if (!file) return;
         if (state.uploadedAudioUrl) URL.revokeObjectURL(state.uploadedAudioUrl);
         const url = URL.createObjectURL(file);
-        state.uploadedAudioUrl = url;
+        state.uploadedAudioUrl = url; state.uploadedAudioFile = file;
         audioEl.src = url;
         audioEl.load();
         audioEl.play().then(() => {
@@ -2304,30 +2461,15 @@
       });
 
       document.getElementById('download-zip-btn').addEventListener('click', async () => {
-        if (typeof JSZip === 'undefined') {
-          showToast('ZIP library unavailable');
-          return;
-        }
+        if (typeof JSZip==='undefined') { showToast('ZIP library unavailable'); return; }
         try {
-          const zip = new JSZip();
-          const htmlSnapshot = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-          zip.file('index.html', htmlSnapshot);
-          zip.file(
-            'README.txt',
-            '9:16 Luxury Wedding Invitation Template Package\nPlace your 9:16 wedding-video.mp4 in the same folder as index.html before hosting.\n'
-          );
-          const blob = await zip.generateAsync({ type: 'blob' });
-          const link = document.createElement('a');
-          link.href = URL.createObjectURL(blob);
-          link.download = 'wedding-template-9x16.zip';
-          document.body.appendChild(link);
-          link.click();
-          link.remove();
-          setTimeout(() => URL.revokeObjectURL(link.href), 1500);
-          showToast('9:16 ZIP downloaded');
-        } catch {
-          showToast('Could not generate ZIP');
-        }
+          const zip=new JSZip(); const portableHtml=await createPortableHtml();
+          zip.file('index.html',portableHtml);
+          zip.file('README.txt','Wedding Invitation Template — Portable Package\n\nOpen index.html in a modern browser. Your current invitation text, individual text styles, parent names, event details, and selected media are embedded in the HTML. Internet access is required for external animation/font libraries.\n');
+          const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6}});
+          const link=document.createElement('a'); link.href=URL.createObjectURL(blob); link.download='wedding-template-9x16.zip'; document.body.appendChild(link); link.click(); link.remove();
+          setTimeout(()=>URL.revokeObjectURL(link.href),3000); showToast('Self-contained HTML + ZIP package exported');
+        } catch(err) { console.error(err); showToast('ZIP export failed — media may be too large'); }
       });
 
       /* PARTICLE ENGINE */
@@ -2421,8 +2563,16 @@
       resizeCanvas();
       initMotes();
       drawMotes();
+      if (window.__EXPORTED_TEMPLATE_CONFIG__) applyTemplateConfig(window.__EXPORTED_TEMPLATE_CONFIG__);
+      if (window.__EXPORTED_MEDIA__) {
+        const media=window.__EXPORTED_MEDIA__;
+        if (media.mode==='video' && media.video) { state.mediaMode='video'; videoEl.src=media.video; videoEl.classList.remove('hidden'); photoEl.classList.add('hidden'); wrapperEl.classList.remove('media-mode-photo'); wrapperEl.classList.add('media-mode-video'); videoEl.load(); }
+        if (media.mode==='photo' && media.photo) { state.mediaMode='photo'; photoEl.src=media.photo; photoEl.classList.remove('hidden'); videoEl.classList.add('hidden'); wrapperEl.classList.remove('media-mode-video'); wrapperEl.classList.add('media-mode-photo'); }
+        if (media.audio) { audioEl.src=media.audio; audioEl.load(); }
+      }
       renderEventsAndMenu();
       renderStudioEventsEditor();
+      refreshTextTargetOptions(); loadTextStyleControls(); applyAllTextStyles();
       refreshSavedTemplatesDropdown();
       applyTheme(state.theme, state.customColor);
       applyFontsAndFeatures();
